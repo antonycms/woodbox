@@ -302,6 +302,12 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
+      if (event.key === 'F5' && data.type === 'SELECT') {
+        event.preventDefault();
+        if (!data.loading && !saving && !event.repeat) onRefresh();
+        return;
+      }
+
       if (isPrimaryShortcutPressed(event) && event.key.toLowerCase() === 's') {
         event.preventDefault();
         handleSave();
@@ -327,11 +333,14 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
       }
     },
     [
+      data.loading,
+      data.type,
       editableTable,
       handleCancelSelectedRowsEditions,
       handleRemoveSelectedRows,
       handleSave,
       handleUndoSelectedDroppedRows,
+      onRefresh,
       saving,
     ],
   );
