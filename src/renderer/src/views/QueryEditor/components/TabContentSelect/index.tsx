@@ -4,14 +4,14 @@ import { useRowChanges } from '@renderer/hooks/useRowChanges';
 import { useShallow } from 'zustand/react/shallow';
 import { getErrorMessage } from '@shared/utils/error';
 import React from 'react';
-import { Button } from '@renderer/components/Button';
 import { ContextMenu } from '@renderer/components/ContextMenu';
 import ReferencePreview from '@renderer/components/ReferencePreview';
 import ResizableContainer from '@renderer/components/ResizableContainer';
 import ReferenceSelection from '@renderer/components/ReferenceSelection';
 import ReferenceValuePreview from '@renderer/components/ReferenceValuePreview';
 import Table, { ITableContextMenuData, ITableSelectedCellData } from '@renderer/components/Table';
-import { TabBar, TabContent, TabWindow } from '@renderer/components/Tabs';
+import { TabContent, TabWindow } from '@renderer/components/Tabs';
+import { ValuePreviewHeader } from '@renderer/components/ValuePreviewHeader';
 import { useAppTabStore } from '@renderer/stores/AppTab';
 import { useI18nStore } from '@renderer/stores/I18n';
 import { useThemeStore } from '@renderer/stores/Theme';
@@ -37,7 +37,6 @@ import { useQueryResultPreview } from './hooks/useQueryResultPreview';
 import { useResultCaptureExport } from './hooks/useResultCaptureExport';
 import { useQueryResultSources } from './hooks/useQueryResultSources';
 
-import IconMdiClose from '~icons/mdi/close';
 
 interface ITabContentSelectProps {
   id_connection: string;
@@ -524,29 +523,18 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
             onResize={handlePreviewResize}
           >
             <div className={styles.preview}>
-              <div className={styles.previewHeader}>
-                <TabBar
-                  borderBottom
-                  idTabBar={previewTabBarId}
-                  activeTabId={activePreviewTab}
-                  onActiveTab={handleActivePreviewTab}
-                  ascentColor={activeTheme.queryEditor.tab.ascentColor}
-                  backgroundColor={activeTheme.queryEditor.tab.backgroundColor}
-                  backgroundColorBar={activeTheme.queryEditor.tab.bar.backgroundColor}
-                  borderColor={activeTheme.queryEditor.tab.borderColor}
-                  color={activeTheme.queryEditor.tab.color}
-                  tabs={previewTabs}
-                />
-
-                <Button
-                  title={t('tooltip.closeValuePreview')}
-                  backgroundColor={activeTheme.queryEditor.tab.backgroundColor}
-                  color={activeTheme.queryEditor.tab.color}
-                  onClick={closeValuePreview}
-                  width="auto"
-                  icon={() => <IconMdiClose width={16} />}
-                />
-              </div>
+              <ValuePreviewHeader
+                idTabBar={previewTabBarId}
+                activeTabId={activePreviewTab}
+                onActiveTab={handleActivePreviewTab}
+                ascentColor={activeTheme.queryEditor.tab.ascentColor}
+                backgroundColor={activeTheme.queryEditor.tab.backgroundColor}
+                backgroundColorBar={activeTheme.queryEditor.tab.bar.backgroundColor}
+                borderColor={activeTheme.queryEditor.tab.borderColor}
+                color={activeTheme.queryEditor.tab.color}
+                tabs={previewTabs}
+                onClose={closeValuePreview}
+              />
 
               <TabWindow>
                 <TabContent activeTabId={activePreviewTab} idTab="value">

@@ -31,15 +31,6 @@
   border-left: 1px solid var(--preview-border-color);
 }
 
-.previewHeader {
-  display: flex;
-  flex-shrink: 0;
-}
-
-.previewHeader > :first-child {
-  flex: 1;
-  min-width: 0;
-}
 
 .previewCloseButton {
   display: flex;

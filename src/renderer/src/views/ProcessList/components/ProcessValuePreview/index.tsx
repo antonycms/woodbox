@@ -1,12 +1,11 @@
 import React from 'react';
-import { Button } from '@renderer/components/Button';
 import ReferenceValuePreview from '@renderer/components/ReferenceValuePreview';
 import ResizableContainer from '@renderer/components/ResizableContainer';
-import { TabBar, TabContent, TabWindow } from '@renderer/components/Tabs';
+import { TabContent, TabWindow } from '@renderer/components/Tabs';
+import { ValuePreviewHeader } from '@renderer/components/ValuePreviewHeader';
 import type { ITableSelectedCellData } from '@renderer/components/Table';
 import { useI18nStore } from '@renderer/stores/I18n';
 import { useThemeStore } from '@renderer/stores/Theme';
-import IconMdiClose from '~icons/mdi/close';
 import type { ProcessListRow } from '../../utils/rows';
 import styles from './styles.module.css';
 
@@ -41,29 +40,18 @@ export const ProcessValuePreview = ({ show, id_connection, selectedCell, onClose
       onResize={handlePreviewResize}
     >
       <div className={styles.preview}>
-        <div className={styles.previewHeader}>
-          <TabBar
-            borderBottom
-            idTabBar={previewTabBarId}
-            activeTabId={activePreviewTab}
-            onActiveTab={(tab) => setActivePreviewTab(tab?.idTab)}
-            ascentColor={theme.tab.ascentColor}
-            backgroundColor={theme.tab.backgroundColor}
-            backgroundColorBar={theme.tab.bar.backgroundColor}
-            borderColor={theme.tab.borderColor}
-            color={theme.tab.color}
-            tabs={[{ idTab: 'value', title: t('tabs.value') }]}
-          />
-
-          <Button
-            title={t('tooltip.closeValuePreview')}
-            backgroundColor={theme.tab.backgroundColor}
-            color={theme.tab.color}
-            onClick={onClose}
-            width="auto"
-            icon={() => <IconMdiClose width={16} />}
-          />
-        </div>
+        <ValuePreviewHeader
+          idTabBar={previewTabBarId}
+          activeTabId={activePreviewTab}
+          onActiveTab={(tab) => setActivePreviewTab(tab?.idTab)}
+          ascentColor={theme.tab.ascentColor}
+          backgroundColor={theme.tab.backgroundColor}
+          backgroundColorBar={theme.tab.bar.backgroundColor}
+          borderColor={theme.tab.borderColor}
+          color={theme.tab.color}
+          tabs={[{ idTab: 'value', title: t('tabs.value') }]}
+          onClose={onClose}
+        />
 
         <TabWindow>
           <TabContent activeTabId={activePreviewTab} idTab="value">

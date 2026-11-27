@@ -5,13 +5,12 @@ import ReferencePreview from '@renderer/components/ReferencePreview';
 import ReferenceValuePreview from '@renderer/components/ReferenceValuePreview';
 import ReferenceSelection from '@renderer/components/ReferenceSelection';
 import ResizableContainer from '@renderer/components/ResizableContainer';
-import { TabBar, TabContent, TabWindow } from '@renderer/components/Tabs';
+import { TabContent, TabWindow } from '@renderer/components/Tabs';
+import { ValuePreviewHeader } from '@renderer/components/ValuePreviewHeader';
 import type { ITab } from '@renderer/components/Tabs/components/TabBar';
-import { Button } from '@renderer/components/Button';
 import { useThemeStore } from '@renderer/stores/Theme';
 import { useI18nStore } from '@renderer/stores/I18n';
 import { generateHash } from '@shared/utils/string';
-import IconMdiClose from '~icons/mdi/close';
 import styles from './styles.module.css';
 
 type PreviewTab = 'value' | 'reference' | 'selection';
@@ -101,29 +100,18 @@ export const ValuePreview = ({
       onResize={handlePreviewResize}
     >
       <div className={styles.preview} style={{ backgroundColor: colors.backgroundColor }}>
-        <div className={styles.previewHeader}>
-          <TabBar
-            borderBottom
-            idTabBar={previewTabBarId}
-            activeTabId={activePreviewTab}
-            onActiveTab={handleActivePreviewTab}
-            ascentColor={tabTheme.ascentColor}
-            backgroundColor={tabTheme.backgroundColor}
-            backgroundColorBar={tabTheme.bar.backgroundColor}
-            borderColor={tabTheme.borderColor}
-            color={tabTheme.color}
-            tabs={previewTabs}
-          />
-
-          <Button
-            title={t('tooltip.closeValuePreview')}
-            backgroundColor={tabTheme.backgroundColor}
-            color={tabTheme.color}
-            onClick={onClose}
-            width="auto"
-            icon={() => <IconMdiClose width={16} />}
-          />
-        </div>
+        <ValuePreviewHeader
+          idTabBar={previewTabBarId}
+          activeTabId={activePreviewTab}
+          onActiveTab={handleActivePreviewTab}
+          ascentColor={tabTheme.ascentColor}
+          backgroundColor={tabTheme.backgroundColor}
+          backgroundColorBar={tabTheme.bar.backgroundColor}
+          borderColor={tabTheme.borderColor}
+          color={tabTheme.color}
+          tabs={previewTabs}
+          onClose={onClose}
+        />
 
         <TabWindow>
           <TabContent activeTabId={activePreviewTab} idTab="value">

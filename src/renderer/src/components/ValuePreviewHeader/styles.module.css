@@ -1,0 +1,11 @@
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  border-bottom: 2px solid;
+}
+
+.header > :first-child {
+  flex: 1;
+  min-width: 0;
+}
