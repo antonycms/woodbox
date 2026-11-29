@@ -3,8 +3,7 @@
 }
 
 .containerItem {
-  margin-top: 2px;
-  margin-left: 14px;
+  margin-left: 12px;
   outline: transparent;
 }
 
@@ -20,7 +19,7 @@
 .children::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 7px;
+  inset: 0 auto 0 6px;
   width: 1px;
   background-color: var(--tree-guide-color);
   opacity: var(--tree-inactive-guide-opacity, 0);
@@ -36,8 +35,7 @@
   display: flex;
   align-items: center;
   min-height: var(--tree-row-height);
-  padding: 3px 6px 3px 0;
-  padding-left: 0;
+  padding: 1px 6px 1px 3px;
   background-color: transparent;
   border-radius: 3px;
   transition:
@@ -83,7 +81,7 @@
 .containerItemLabel {
   color: var(--color-white);
   margin-left: 4px;
-  font-size: 14px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
