@@ -119,7 +119,7 @@ const ProjectsMenu = () => {
   } = useProjectTree(
     filterText, isWholeWordFilter, loadingConnectionsId,
   );
-  useSidebarReveal(treeViewRef, projectsSerialized);
+  const activeTreeItemId = useSidebarReveal(treeViewRef, projectsSerialized);
 
   const checkHasConnection = React.useCallback(
     (id?: string) => {
@@ -835,6 +835,7 @@ const ProjectsMenu = () => {
         {!!treeViewItems.length && (
           <TreeView
             ref={treeViewRef}
+            activeItemId={activeTreeItemId}
             onContextMenu={onContextMenuTreeView}
             onSwitchItem={handleOpemItemTreeView}
             onDoubleClick={handleDoubleClickItemThreeView}

@@ -25,7 +25,7 @@ const ItemTreeView = <Data,>(props: IItemTreeViewProps<Data>) => {
         tabIndex={0}
         className={classes(
           styles.containerItemInfo,
-          props.revealedItemId === props.id && styles.revealed,
+          props.activeItemId === props.id && styles.active,
         )}
         style={
           {
@@ -94,7 +94,7 @@ const ItemTreeView = <Data,>(props: IItemTreeViewProps<Data>) => {
               connectionStatusColor={props.connectionStatusColor}
               onSwitch={props.onSwitch}
               openedItemsIdSet={openedItemsIdSet}
-              revealedItemId={props.revealedItemId}
+              activeItemId={props.activeItemId}
             />
           );
         })}
@@ -112,6 +112,6 @@ export interface IItemTreeViewProps<Data = unknown> extends IItemTreeView<Data> 
   focusBackgroundColor?: string;
   connectionStatusColor?: string;
   openedItemsIdSet?: Set<string>;
-  revealedItemId?: string;
+  activeItemId?: string;
   onSwitch?(item: IItemTreeView<Data>): void;
 }

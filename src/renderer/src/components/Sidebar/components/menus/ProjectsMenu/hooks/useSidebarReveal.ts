@@ -71,13 +71,6 @@ const buildSidebarRevealIndex = (items: ProjectTreeItem[]) => {
   return index;
 };
 
-const getSidebarRevealPath = (
-  sidebarRevealIndex: Map<string, SidebarRevealPath>,
-  target: SidebarRevealTarget,
-) => {
-  return sidebarRevealIndex.get(getSidebarRevealKey(target));
-};
-
 const scheduleSidebarReveal = (callback: () => void) => {
   let secondFrameId: number | undefined;
 
@@ -135,16 +128,16 @@ export const useSidebarReveal = (
     ? getSidebarRevealKey(activeSidebarRevealTarget)
     : undefined;
 
+  const activePath = activeSidebarRevealKey
+    ? sidebarRevealIndex.get(activeSidebarRevealKey)
+    : undefined;
+
   React.useEffect(() => {
     hasRevealedRef.current = false;
   }, [activeTabId, activeSidebarRevealKey]);
 
   React.useEffect(() => {
-    if (!activeSidebarRevealTarget || hasRevealedRef.current) return;
-
-    const revealPath = getSidebarRevealPath(sidebarRevealIndex, activeSidebarRevealTarget);
-
-    if (!revealPath) return;
+    if (!activePath || hasRevealedRef.current) return;
 
     return scheduleSidebarReveal(() => {
       const treeView = treeViewRef.current;
@@ -152,7 +145,9 @@ export const useSidebarReveal = (
       if (!treeView) return;
 
       hasRevealedRef.current = true;
-      treeView.reveal(revealPath.id, revealPath.parentIds, { focus: false });
+      treeView.reveal(activePath.id, activePath.parentIds, { focus: false });
     });
-  }, [activeSidebarRevealTarget, activeTabId, sidebarRevealIndex]);
+  }, [activePath, activeTabId, activeSidebarRevealKey]);
+
+  return activePath?.id;
 };

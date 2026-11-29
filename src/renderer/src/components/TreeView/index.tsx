@@ -30,7 +30,6 @@ const TreeView = <Data,>(props: ITreeViewProps<Data>) => {
   const activeTheme = useThemeStore((state) => state.activeTheme);
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [openedItemsId, setOpenedItemsId] = React.useState<string[]>([]);
-  const [revealedItemId, setRevealedItemId] = React.useState<string>();
   const openedItemsIdSet = React.useMemo(() => new Set(openedItemsId), [openedItemsId]);
   const defaultColor = activeTheme.sideBar.color;
   const focusBackgroundColor =
@@ -184,7 +183,6 @@ const TreeView = <Data,>(props: ITreeViewProps<Data>) => {
         requestAnimationFrame(() => {
           const element = document.getElementById(`item_treeview_id_${id}`);
 
-          setRevealedItemId(id);
           if (options?.focus !== false) element?.focus();
           element?.scrollIntoView({ block: 'center' });
           resolve(!!element);
@@ -197,6 +195,9 @@ const TreeView = <Data,>(props: ITreeViewProps<Data>) => {
     <div
       ref={containerRef}
       className={classes(styles.container)}
+      style={{
+        '--tree-selection-accent': activeTheme.sideBar.menuBar.ascentColor,
+      } as React.CSSProperties}
       onDoubleClick={handleDoubleClick}
       onClick={handleClick}
       onContextMenu={handleContextMenu}
@@ -215,7 +216,7 @@ const TreeView = <Data,>(props: ITreeViewProps<Data>) => {
             focusBackgroundColor={focusBackgroundColor}
             connectionStatusColor={connectionStatusColor}
             openedItemsIdSet={openedItemsIdSet}
-            revealedItemId={revealedItemId}
+            activeItemId={props.activeItemId}
             onSwitch={handleSwitchItem}
           />
         );
@@ -257,6 +258,7 @@ interface ITreeViewRevealOptions {
 interface ITreeViewProps<Data> {
   ref?: React.Ref<ITreeViewRef>;
   items: IItemTreeView<Data>[];
+  activeItemId?: string;
   onClick?(itemData: IItemTreeViewData<Data>): void;
   onDoubleClick?(itemData: IItemTreeViewData<Data>): void;
   onSwitchItem?(
