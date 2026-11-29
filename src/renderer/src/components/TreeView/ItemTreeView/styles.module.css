@@ -12,10 +12,30 @@
   margin-left: 0;
 }
 
+.children {
+  display: flow-root;
+  position: relative;
+}
+
+.children::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 7px;
+  width: 1px;
+  background-color: var(--tree-guide-color);
+  opacity: var(--tree-inactive-guide-opacity, 0);
+  pointer-events: none;
+}
+
+.children:has(> .containerItem > .active)::before {
+  background-color: var(--tree-active-guide-color);
+  opacity: 1;
+}
+
 .containerItemInfo {
   display: flex;
   align-items: center;
-  min-height: 24px;
+  min-height: var(--tree-row-height);
   padding: 3px 6px 3px 0;
   padding-left: 0;
   background-color: transparent;
@@ -23,6 +43,13 @@
   transition:
     background-color 160ms ease,
     box-shadow 160ms ease;
+}
+
+.containerItemInfo.sticky {
+  position: sticky;
+  top: calc(var(--tree-depth) * var(--tree-row-height));
+  z-index: calc(4 - var(--tree-depth));
+  background-color: var(--tree-background);
 }
 
 .containerItemInfo:hover {
@@ -33,6 +60,14 @@
   );
   background-color: var(--tree-item-hover-background-color);
   box-shadow: inset 2px 0 var(--tree-item-hover-background-color);
+}
+
+.containerItemInfo.sticky:hover:not(.active) {
+  background-color: color-mix(
+    in srgb,
+    var(--tree-item-focus-background-color) 55%,
+    var(--tree-background)
+  );
 }
 
 .containerItemInfo.active {

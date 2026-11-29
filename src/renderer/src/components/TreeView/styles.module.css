@@ -3,3 +3,7 @@
   flex: 1;
   min-width: max-content;
 }
+
+.container:hover {
+  --tree-inactive-guide-opacity: 1;
+}

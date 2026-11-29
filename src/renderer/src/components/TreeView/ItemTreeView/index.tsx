@@ -12,6 +12,9 @@ const ItemTreeView = <Data,>(props: IItemTreeViewProps<Data>) => {
   const focusBackgroundColor = props.focusBackgroundColor;
 
   const isOpen = !!openedItemsIdSet?.has(props.id);
+  const depth = props.depth ?? 0;
+  const hasOpenChildren = isOpen && !!childs?.length;
+  const sticky = hasOpenChildren && depth < 4;
   const childCount = props.showChildCount ? childs?.filter(Boolean).length || 0 : 0;
   const showConnectionStatus = props.type === 'connection' && props.isConnected && props.labelInfo;
 
@@ -25,12 +28,14 @@ const ItemTreeView = <Data,>(props: IItemTreeViewProps<Data>) => {
         tabIndex={0}
         className={classes(
           styles.containerItemInfo,
+          sticky && styles.sticky,
           props.activeItemId === props.id && styles.active,
         )}
         style={
           {
             '--tree-item-focus-background-color': focusBackgroundColor,
             '--tree-item-connection-status-color': props.connectionStatusColor,
+            '--tree-depth': sticky ? depth : undefined,
             color,
           } as React.CSSProperties
         }
@@ -80,24 +85,28 @@ const ItemTreeView = <Data,>(props: IItemTreeViewProps<Data>) => {
         )}
       </div>
 
-      {!!(isOpen && childs) &&
-        childs.map((child) => {
-          if (!child) return null;
+      {hasOpenChildren && (
+        <div className={styles.children}>
+          {childs.map((child) => {
+            if (!child) return null;
 
-          return (
-            <ItemTreeViewMemo
-              {...child}
-              key={child.id}
-              color={color}
-              iconColor={iconColor}
-              focusBackgroundColor={focusBackgroundColor}
-              connectionStatusColor={props.connectionStatusColor}
-              onSwitch={props.onSwitch}
-              openedItemsIdSet={openedItemsIdSet}
-              activeItemId={props.activeItemId}
-            />
-          );
-        })}
+            return (
+              <ItemTreeViewMemo
+                {...child}
+                key={child.id}
+                depth={depth + 1}
+                color={color}
+                iconColor={iconColor}
+                focusBackgroundColor={focusBackgroundColor}
+                connectionStatusColor={props.connectionStatusColor}
+                onSwitch={props.onSwitch}
+                openedItemsIdSet={openedItemsIdSet}
+                activeItemId={props.activeItemId}
+              />
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };
@@ -108,6 +117,7 @@ export default ItemTreeViewMemo;
 
 export interface IItemTreeViewProps<Data = unknown> extends IItemTreeView<Data> {
   isFirst?: boolean;
+  depth?: number;
   color?: string;
   focusBackgroundColor?: string;
   connectionStatusColor?: string;

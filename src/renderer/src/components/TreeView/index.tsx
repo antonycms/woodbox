@@ -197,6 +197,10 @@ const TreeView = <Data,>(props: ITreeViewProps<Data>) => {
       className={classes(styles.container)}
       style={{
         '--tree-selection-accent': activeTheme.sideBar.menuBar.ascentColor,
+        '--tree-guide-color': `color-mix(in srgb, ${defaultColor} 10%, transparent)`,
+        '--tree-active-guide-color': `color-mix(in srgb, ${defaultColor} 28%, transparent)`,
+        '--tree-background': activeTheme.sideBar.backgroundColor,
+        '--tree-row-height': '24px',
       } as React.CSSProperties}
       onDoubleClick={handleDoubleClick}
       onClick={handleClick}
