@@ -55,7 +55,8 @@ export const executeTableRowChanges = async (
   columnOrder?: string[],
 ) => {
   const target = intent.source;
-  const identifiers = new Set([target.table, ...(target.schema !== undefined ? [target.schema] : [])]);
+  const schema = target.schema || undefined;
+  const identifiers = new Set([target.table, ...(schema !== undefined ? [schema] : [])]);
   const rows = [...intent.inserts, ...intent.deletes, ...intent.updates.flatMap(({ filters, values }) => [filters, values])];
   for (const row of rows) {
     for (const name of Object.keys(row)) identifiers.add(name);
@@ -66,7 +67,7 @@ export const executeTableRowChanges = async (
   const hasSpecialIdentifiers = [...identifiers].some((name) => /[?\\]/.test(name));
   const quote = hasSpecialIdentifiers
     ? (name: string) => quoteDatabaseIdentifier(adapter.id, name) : adapter.quoteIdentifier;
-  const tableName = target.schema ? `${quote(target.schema)}.${quote(target.table)}` : quote(target.table);
+  const tableName = schema ? `${quote(schema)}.${quote(target.table)}` : quote(target.table);
   const pending: { sql: string; values: (string | number | boolean | null)[] }[] = [];
   const where = (row: DatabaseRow) => {
     const columns = Object.keys(row);
