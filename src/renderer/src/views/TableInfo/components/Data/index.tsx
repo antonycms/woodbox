@@ -81,6 +81,7 @@ const Data = ({
   const [showExportModal, setShowExportModal] = React.useState(false);
   const [valuePreview, setValuePreview] = React.useState<ValuePreviewRequest>();
   const showValuePreview = !!valuePreview;
+  const [selectedCells, setSelectedCells] = React.useState<ITableSelectedCellData[]>();
   const [selectedCell, setSelectedCell] = React.useState<ITableSelectedCellData>();
   const [filterHistory, addFilterHistory] = useFilterHistory([id_connection, schema, table]);
   const isReadOnlyObject = objectType === 'view' || objectType === 'materialized_view';
@@ -156,6 +157,10 @@ const Data = ({
     refreshData,
     resetRows,
   });
+
+  React.useEffect(() => {
+    if (!showValuePreview) setSelectedCells(undefined);
+  }, [showValuePreview]);
 
   const selectedCellValue = React.useMemo(() => {
     if (!selectedCell) return undefined;
@@ -478,6 +483,7 @@ const Data = ({
             onContextMenu={onContextMenuTable}
             onSelectRow={setSelectedRows}
             onSelectCellData={setSelectedCell}
+            onSelectCellsData={showValuePreview ? setSelectedCells : undefined}
             editedRows={editedFieldsRows}
             newRows={newRows}
             removedRows={removedRowKeys}
@@ -492,6 +498,7 @@ const Data = ({
           preview={valuePreview}
           id_connection={id_connection}
           selectedCell={selectedCell}
+          selectedCells={selectedCells}
           selectedCellValue={selectedCellValue}
           selectedReference={selectedReference}
           onClose={closeValuePreview}

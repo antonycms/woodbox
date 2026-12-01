@@ -35,3 +35,14 @@
     0 0 0 2px color-mix(in srgb, var(--reference-map-border-color) 60%, transparent),
     0 0 14px color-mix(in srgb, var(--reference-map-color) 85%, transparent);
 }
+
+.map .label {
+  color: var(--reference-map-color);
+  background: var(--reference-map-background);
+  border-color: var(--reference-map-border-color);
+  user-select: none;
+}
+
+.map .label::before {
+  border-bottom-color: var(--reference-map-border-color);
+}

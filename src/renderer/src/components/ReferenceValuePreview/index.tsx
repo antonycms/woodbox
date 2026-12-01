@@ -1,11 +1,12 @@
 import React from 'react';
 import { Button } from '@renderer/components/Button';
 import Editor, { type IEditorProps } from '@renderer/components/Editor';
+import type { ITableSelectedCellData } from '@renderer/components/Table';
 import type { IColumn } from '@renderer/components/Table/dtos';
 import { useI18nStore } from '@renderer/stores/I18n';
 import { useThemeStore } from '@renderer/stores/Theme';
 import { LoadingPlaceholder } from '@renderer/components/Loaders/LoadingPlaceholder';
-import { getSpatialPreviewData, serializePreviewValue } from './spatial';
+import { getSpatialPreviewData, serializePreviewValue, type ISpatialMapItem } from './spatial';
 import styles from './styles.module.css';
 
 import IconMdiCodeJson from '~icons/mdi/code-json';
@@ -15,6 +16,7 @@ const SpatialMap = React.lazy(() => import('./components/SpatialMap'));
 
 interface IReferenceValuePreviewProps {
   column?: Pick<IColumn, 'label' | 'attribute' | 'info'>;
+  selectedCells?: ITableSelectedCellData[];
   readonly?: boolean;
   value: unknown;
   language?: IEditorProps['language'];
@@ -23,6 +25,7 @@ interface IReferenceValuePreviewProps {
 
 const ReferenceValuePreview = ({
   column,
+  selectedCells,
   readonly,
   value,
   onChange,
@@ -32,25 +35,28 @@ const ReferenceValuePreview = ({
     tableInfo: { data: theme },
   } = useThemeStore((state) => state.activeTheme);
   const t = useI18nStore((state) => state.t);
-  const initializedViewMode = React.useRef(false);
-  const [viewMode, setViewMode] = React.useState<'editor' | 'map'>('editor');
+  const [preferredViewMode, setPreferredViewMode] = React.useState<'editor' | 'map'>('map');
 
   const previewValue = React.useMemo(() => serializePreviewValue(value), [value]);
-  const spatialPreview = React.useMemo(() => getSpatialPreviewData(value, column), [column, value]);
-
-  React.useEffect(() => {
-    if (!initializedViewMode.current) {
-      setViewMode(spatialPreview ? 'map' : 'editor');
-      initializedViewMode.current = true;
-      return;
+  const mapItems = React.useMemo<ISpatialMapItem[]>(() => {
+    if (selectedCells) {
+      return selectedCells.flatMap((cell) => {
+        const geoJson = getSpatialPreviewData(cell.value, cell.column);
+        if (!geoJson) return [];
+        const row = t('table.rowNumber', { number: cell.row.__index_row + 1 });
+        return [{ geoJson, label: `${cell.column.label} · ${row}` }];
+      });
     }
 
-    if (!spatialPreview) setViewMode('editor');
-  }, [spatialPreview]);
+    const geoJson = getSpatialPreviewData(value, column);
+    return geoJson ? [{ geoJson, label: column?.label || t('tabs.value') }] : [];
+  }, [column, selectedCells, t, value]);
+  const hasMap = mapItems.length > 0;
+  const viewMode = hasMap ? preferredViewMode : 'editor';
 
   return (
     <div className={styles.container}>
-      {!!spatialPreview && (
+      {hasMap && (
         <div
           className={styles.toolbar}
           style={
@@ -69,7 +75,7 @@ const ReferenceValuePreview = ({
             smallIcon
             title={viewMode === 'map' ? t('tooltip.viewJson') : t('tooltip.viewMap')}
             color={theme.bar.color}
-            onClick={() => setViewMode((prevState) => (prevState === 'map' ? 'editor' : 'map'))}
+            onClick={() => setPreferredViewMode(viewMode === 'map' ? 'editor' : 'map')}
           >
             {viewMode === 'map' ? <IconMdiCodeJson width={16} /> : <IconMdiMap width={16} />}
           </Button>
@@ -77,9 +83,9 @@ const ReferenceValuePreview = ({
       )}
 
       <div className={styles.content}>
-        {viewMode === 'map' && spatialPreview ? (
+        {viewMode === 'map' ? (
           <React.Suspense fallback={<LoadingPlaceholder />}>
-            <SpatialMap geoJson={spatialPreview.geoJson} />
+            <SpatialMap items={mapItems} />
           </React.Suspense>
         ) : (
           <Editor

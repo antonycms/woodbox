@@ -67,6 +67,8 @@ export interface ITableSelectedCellData<Row = Record<string, unknown>> {
   colIndex: number;
 }
 
+const emptySelectedCells: [] = [];
+
 interface ITableProps<Row = Record<string, unknown>> {
   rowKeyExtractor?(rowData: Row, index: number): React.Key;
   onContextMenu?(
@@ -87,6 +89,7 @@ interface ITableProps<Row = Record<string, unknown>> {
   onSort?(column: IColumn<Row>, sortType?: ISortDirection | null): void;
   loading?: boolean;
   onSelectRow?(selectedRows: Row[]): void;
+  onSelectCellsData?(data: ITableSelectedCellData<Row>[]): void;
   onSelectCellData?(data: ITableSelectedCellData<Row>): void;
   onCellLinkClick?(attribute: string, value: unknown): void;
   onCellLinkPreviewClick?(attribute: string, value: unknown): void;
@@ -117,6 +120,7 @@ function Table<Row = Record<string, unknown>>(props: ITableProps<Row>) {
     onSort,
     onSelectRow,
     onSelectCellData,
+    onSelectCellsData,
     onCellLinkClick,
     onCellLinkPreviewClick,
     cellLinkClickMode = 'ctrl',
@@ -1338,6 +1342,30 @@ function Table<Row = Record<string, unknown>>(props: ITableProps<Row>) {
   React.useEffect(() => {
     onSelectRow?.([...selectedRows.values()]);
   }, [selectedRows]);
+
+  React.useEffect(() => {
+    if (!onSelectCellsData) return;
+
+    const selection = analysisMode ? analysisSelectedCells : selectedCells;
+    if (!selection.size) {
+      onSelectCellsData(emptySelectedCells);
+      return;
+    }
+
+    const analysisRowsByIndex = analysisMode
+      ? new Map(analysisRows.map((row) => [row.__index_row, row]))
+      : undefined;
+    const cells: ITableSelectedCellData<Row>[] = [];
+    for (const key of selection) {
+      const [rowIndex, colIndex] = key.split(':').map(Number);
+      const row = analysisRowsByIndex ? analysisRowsByIndex.get(rowIndex) : serializedRows[rowIndex];
+      const column = columns[colIndex];
+      if (!row || !column || row.__is_removed) continue;
+      cells.push({ row, column, rowIndex, colIndex, value: getResolvedCellValue(row, column) });
+    }
+    onSelectCellsData(cells.length ? cells : emptySelectedCells);
+  }, [analysisMode, analysisRows, analysisSelectedCells, columns, getResolvedCellValue,
+    onSelectCellsData, selectedCells, serializedRows]);
 
   React.useLayoutEffect(() => {
     if (analysisMode) return;

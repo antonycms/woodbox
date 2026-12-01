@@ -8,9 +8,9 @@ interface IWkbReader {
   offset: number;
 }
 
-export interface ISpatialPreviewData {
+export interface ISpatialMapItem {
   geoJson: GeoJSON.GeoJsonObject;
-  key: string;
+  label: string;
 }
 
 const SPATIAL_TYPE_NAMES = new Set([
@@ -57,7 +57,8 @@ const isGeoJsonGeometry = (value: unknown): value is GeoJSON.Geometry => {
 
   if (geometry.type === 'GeometryCollection') return Array.isArray(geometry.geometries);
 
-  return typeof geometry.type === 'string' && 'coordinates' in geometry;
+  return typeof geometry.type === 'string' && Array.isArray(geometry.coordinates) &&
+    /^(?:Point|LineString|Polygon|MultiPoint|MultiLineString|MultiPolygon)$/.test(geometry.type);
 };
 
 const isGeoJsonObject = (value: unknown): value is GeoJSON.GeoJsonObject => {
@@ -335,7 +336,7 @@ const parseSpatialString = (value: string, forceParse: boolean) => {
 export const getSpatialPreviewData = (
   value: unknown,
   column?: Pick<IColumn, 'attribute' | 'info'>,
-): ISpatialPreviewData | undefined => {
+): GeoJSON.GeoJsonObject | undefined => {
   const forceParse = isLikelySpatialColumn(column);
   let geoJson: GeoJSON.GeoJsonObject | null = null;
 
@@ -353,7 +354,5 @@ export const getSpatialPreviewData = (
     }
   }
 
-  if (!geoJson) return undefined;
-
-  return { geoJson, key: JSON.stringify(geoJson) };
+  return geoJson ?? undefined;
 };

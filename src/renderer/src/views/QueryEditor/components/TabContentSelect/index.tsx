@@ -93,6 +93,7 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
   const showToast = useToastStore((state) => state.showToast);
 
   const [contextMenuTable, setContextMenuTable] = React.useState<IContextMenuTable>();
+  const [selectedCells, setSelectedCells] = React.useState<ITableSelectedCellData[]>();
   const [selectedCell, setSelectedCell] = React.useState<ITableSelectedCellData>();
   const [previewTabBarId] = React.useState(`select_preview_${generateHash()}`);
   const [showExportModal, setShowExportModal] = React.useState(false);
@@ -471,6 +472,10 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
   }, [id_connection, data.rows, data.columns, data.query, resetRows, setSelectedRows]);
 
   React.useEffect(() => {
+    if (!showValuePreview) setSelectedCells(undefined);
+  }, [showValuePreview]);
+
+  React.useEffect(() => {
     setRowsCount(undefined);
   }, [data.query, data.variableValues]);
 
@@ -507,6 +512,7 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
             onContextMenu={onContextMenuTable}
             onSelectRow={setSelectedRows}
             onSelectCellData={setSelectedCell}
+            onSelectCellsData={showValuePreview ? setSelectedCells : undefined}
             onCellLinkClick={onCellLinkClick}
             onCellLinkPreviewClick={handleFkPreviewClick}
             newRows={newRows}
@@ -545,6 +551,7 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
                   <ReferenceValuePreview
                     key={`${selectedCell?.rowIndex ?? 'none'}:${selectedCell?.colIndex ?? 'none'}`}
                     column={selectedCell?.column}
+                    selectedCells={selectedCells}
                     readonly={!selectedCellEditable}
                     value={selectedCellValue}
                     onChange={handleApplySelectedPreviewValue}

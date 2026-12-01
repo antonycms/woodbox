@@ -22,6 +22,7 @@ interface ValuePreviewProps {
   preview?: ValuePreviewRequest;
   id_connection: string;
   selectedCell?: ITableSelectedCellData;
+  selectedCells?: ITableSelectedCellData[];
   selectedCellValue: unknown;
   selectedReference?: IColumnReferenceInfo;
   onClose: () => void;
@@ -33,6 +34,7 @@ export const ValuePreview = ({
   preview,
   id_connection,
   selectedCell,
+  selectedCells,
   selectedCellValue,
   selectedReference,
   onClose,
@@ -118,6 +120,7 @@ export const ValuePreview = ({
             <ReferenceValuePreview
               key={`${selectedCell?.rowIndex ?? 'none'}:${selectedCell?.colIndex ?? 'none'}`}
               column={selectedCell?.column}
+              selectedCells={selectedCells}
               readonly={!selectedCell?.column.editable}
               value={selectedCellValue}
               onChange={handleApplySelectedPreviewValue}
