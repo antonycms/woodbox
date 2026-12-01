@@ -9,6 +9,7 @@ export const saveRowChanges = async (
   connection: IConnection,
   adapter: DatabaseDialectAdapter,
   intent: RowChangesIntent,
+  physical?: object,
 ): Promise<SaveRowChangesResult> => {
   if (isTableIntent(intent)) {
     const inserts = intent.inserts.filter((row) => Object.keys(row).length);
@@ -24,5 +25,5 @@ export const saveRowChanges = async (
     if ('result' in prepared) return prepared.result;
     await executeRowChanges(trx, adapter, prepared.plan);
     return { status: 'saved' };
-  });
+  }, physical ? { connection: physical } : undefined);
 };

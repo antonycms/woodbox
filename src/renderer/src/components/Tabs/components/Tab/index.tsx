@@ -32,6 +32,7 @@ const Tab = (props: ITabProps) => {
     groupColor,
     onContextMenu,
     icon: Icon,
+    titleIcon,
   } = props;
 
   const stylesVar = toCssProperties({
@@ -62,7 +63,8 @@ const Tab = (props: ITabProps) => {
       title={[title, subtitle, unsaved ? t('common.modified') : undefined].filter(Boolean).join(' - ')}
     >
       {!!Icon && <Icon />}
-      <div className={classes(styles.ignoreTabDrag, styles.tabLabel, allowClose && styles.closable)}>
+      <div className={classes(styles.ignoreTabDrag, styles.tabLabel, allowClose && styles.closable, titleIcon && styles.withTitleIcon)}>
+        {titleIcon && <span className={styles.titleIcon}>{titleIcon}</span>}
         <Text userSelect={false} color={active ? ascentColor : color} className={styles.title}>
           {title}
         </Text>
@@ -120,6 +122,7 @@ export interface ITabProps {
   vertical?: boolean;
   dragTarget?: boolean;
   icon?(): React.ReactElement;
+  titleIcon?: React.ReactNode;
   active?: boolean;
   color: string;
   ascentColor: string;

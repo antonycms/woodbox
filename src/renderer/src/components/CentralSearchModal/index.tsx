@@ -91,7 +91,7 @@ export const CentralSearchModal = React.memo(() => {
           id_script: script.id,
           name: script.name,
         },
-        component: ({ isActiveTab }) => <QueryEditor isActiveTab={isActiveTab} id_connection={script.id_connection} id_script={script.id} />,
+        component: ({ isActiveTab }) => <QueryEditor tabId={tabId} isActiveTab={isActiveTab} id_connection={script.id_connection} id_script={script.id} />,
       });
     },
     [addTab, getTab, setActiveTabId],

@@ -410,6 +410,7 @@ const TabsBar = (props: ITabsBarProps) => {
               allowClose={allowClose}
               active={item.tab.idTab === activeTabId}
               icon={item.tab.icon}
+              titleIcon={item.tab.titleIcon}
               draggable={draggable ? 'true' : 'false'}
               onDragStart={draggable ? (event) => tabDragStart(event, item.tab.idTab) : undefined}
               onDragEnter={draggable ? () => tabDragEnter(item.tab.idTab) : undefined}
@@ -577,6 +578,7 @@ export interface ITab {
   subtitle?: string;
   unsaved?: boolean;
   icon?(): React.ReactElement;
+  titleIcon?: React.ReactNode;
 }
 
 export interface ITabGroup {

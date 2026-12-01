@@ -1,6 +1,8 @@
 import React from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useAppTabStore } from '@renderer/stores/AppTab';
+import { getErrorMessage } from '@shared/utils/error';
+import { useToastStore } from '@renderer/stores/Toast';
 import { useI18nStore } from '@renderer/stores/I18n';
 import { isPrimaryShortcutPressed } from '@renderer/utils/keyboard';
 import ModalConfirmDiscardChanges from '@renderer/components/ModalConfirmDiscardChanges';
@@ -30,6 +32,8 @@ export const AppTabLifecycle = () => {
     })),
   );
   const t = useI18nStore((state) => state.t);
+  const showToast = useToastStore((state) => state.showToast);
+  const [closingTabs, setClosingTabs] = React.useState(false);
   const hasRestoredTabs = useRestoreTabsFromStorage();
   useSaveTabsOnStorage(activeTabId, tabs, tabGroups, hasRestoredTabs);
 
@@ -48,12 +52,36 @@ export const AppTabLifecycle = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeTabId, removeTab, reopenClosedTab]);
 
+  const confirmClose = async () => {
+    if (closingTabs) return;
+    setClosingTabs(true);
+    try {
+      await confirmPendingRemoveTabs();
+    } catch (error) {
+      showToast({
+        type: 'error',
+        title: t('tabs.rollbackCloseError'),
+        description: getErrorMessage(error) || t('common.unknownError'),
+      });
+    } finally {
+      setClosingTabs(false);
+    }
+  };
+
+  const hasTransaction = pendingRemoveTabs?.hasTransaction;
+  const message = hasTransaction
+    ? t(pendingRemoveTabs.hasUnsavedTab ? 'tabs.closeTransactionAndUnsaved' : 'tabs.closeTransaction')
+    : t('message.closeUnsavedTab');
+
   return (
     <ModalConfirmDiscardChanges
       show={!!pendingRemoveTabs}
-      message={t('message.closeUnsavedTab')}
+      message={message}
+      title={hasTransaction ? t('tabs.openTransaction') : undefined}
+      confirmLabel={hasTransaction ? t('tabs.rollbackAndClose') : undefined}
+      loading={closingTabs}
       onCancel={cancelPendingRemoveTabs}
-      onConfirm={confirmPendingRemoveTabs}
+      onConfirm={() => void confirmClose()}
     />
   );
 };

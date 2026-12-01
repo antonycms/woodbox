@@ -1,6 +1,7 @@
 import { getStructureOptions, getColumnGridPresentation, getColumnAutoIncrementSupport } from './structure/columns';
 import { prepareInitialWhere as prepareInitialWhereValue, readInitialWhere as readInitialWhereValue } from './tableFilters';
 import { getConnection } from './connections';
+import { withExecutionConnection } from './execution';
 import { getDialectAdapter, getDialectIds, getDialectCapabilities } from './dialects';
 import type { DatabaseCompareParams } from '@shared/types/databaseCompare';
 import type {
@@ -65,10 +66,15 @@ export const getDialects = (): IDatabaseDialectInfo[] =>
     };
   });
 
-export const saveRowChanges = async (connectionId: string, intent: RowChangesIntent) => {
-  const connection = await getConnection(connectionId);
-  return saveConnectionRowChanges(connection, getDialectAdapter(connection.dialect), intent);
-};
+export const saveRowChanges = async (connectionId: string, intent: RowChangesIntent, sessionId?: string) =>
+  withExecutionConnection(connectionId, intent.source.type === 'query' ? sessionId : undefined,
+    async (connection, physical, _observe, status) => {
+      if (status === 'open' || status === 'aborted') {
+        return { status: 'rejected', reason: 'transaction-open' } as const;
+      }
+      return saveConnectionRowChanges(connection, getDialectAdapter(connection.dialect), intent, physical);
+    },
+  );
 
 /**
  * return schemas(postgres only) and tables.
@@ -284,21 +290,20 @@ export const getTableRowsCount = async (
   return Number(row?.total_rows ?? 0);
 };
 
-export const getQueryRowsCount = async (connectionId: string, sql: string) => {
-  const connection = await getConnection(connectionId);
-  const { instance, dialect } = connection;
-
-  const adapter = getDialectAdapter(dialect);
+export const getQueryRowsCount = async (connectionId: string, sql: string, sessionId?: string) => {
   const sqlFinal = sql.trim().replace(/;+\s*$/, '');
   if (!isReadOnlySelectQuery(sqlFinal)) {
     throw new Error('A contagem só está disponível para consultas SELECT.');
   }
 
-  const raw = await instance.raw(`
-    SELECT count(*) AS total_rows
-    FROM (${sqlFinal}) AS __count_query;
-  `);
-  const [row] = adapter.getRows(raw);
+  return withExecutionConnection(connectionId, sessionId, async ({ instance, dialect }, physical) => {
+    const query = instance.raw(`
+      SELECT count(*) AS total_rows
+      FROM (${sqlFinal}) AS __count_query;
+    `);
+    const raw = await (physical ? query.connection(physical) : query);
+    const [row] = getDialectAdapter(dialect).getRows(raw);
 
-  return Number(row?.total_rows ?? 0);
+    return Number(row?.total_rows ?? 0);
+  });
 };

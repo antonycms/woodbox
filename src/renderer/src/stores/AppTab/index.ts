@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import React from 'react';
 import { useI18nStore } from '@renderer/stores/I18n';
+import type { QueryTransactionStatus } from '@shared/types/database';
 import { generateHash } from '@shared/utils/string';
 import {
   type IAppTab,
@@ -11,6 +12,9 @@ import {
   type IAppTabStore,
 } from './types';
 import { useThemeStore } from '@renderer/stores/Theme';
+import { useDatabaseStore } from '@renderer/stores/Database';
+
+const hasOpenTransaction = (status?: QueryTransactionStatus) => status === 'open' || status === 'aborted';
 
 const moveTabInList = (
   tabs: IAppTab[],
@@ -78,6 +82,7 @@ export const useAppTabStore = create<IAppTabStore>()((set, get) => {
         ? activeTabId
         : visibleTabs[0]?.id,
       pendingRemoveTabs: undefined,
+      queryTransactions: new Map(),
     });
   };
 
@@ -208,8 +213,12 @@ export const useAppTabStore = create<IAppTabStore>()((set, get) => {
     const tabsIdToRemove = new Set(Array.isArray(tabId) ? tabId : [tabId]);
     const hasUnsavedTab = tabs.some((tab) => tabsIdToRemove.has(tab.id) && tab.unsaved);
 
-    if (!options?.force && hasUnsavedTab) {
-      set({ pendingRemoveTabs: { tabId, options } });
+    const hasTransaction = [...tabsIdToRemove].some((id) =>
+      hasOpenTransaction(get().queryTransactions.get(id)?.status),
+    );
+
+    if (hasTransaction || (!options?.force && hasUnsavedTab)) {
+      set({ pendingRemoveTabs: { tabId, options, hasTransaction, hasUnsavedTab: !options?.force && hasUnsavedTab } });
       return;
     }
 
@@ -392,11 +401,35 @@ export const useAppTabStore = create<IAppTabStore>()((set, get) => {
     set({ pendingRemoveTabs: undefined });
   };
 
-  const confirmPendingRemoveTabs = () => {
-    const { pendingRemoveTabs } = get();
+  const setQueryTransaction: IAppTabStore['setQueryTransaction'] = (tabId, state) =>
+    set((current) => {
+      const { queryTransactions, tabs } = current;
+      const previous = queryTransactions.get(tabId);
+      const nextState = state?.status === 'idle' ? undefined : state;
+      if (previous === nextState || (!previous && !tabs.some((tab) => tab.id === tabId))) return current;
+      const next = new Map(queryTransactions);
+      if (nextState) next.set(tabId, nextState);
+      else next.delete(tabId);
+      return { queryTransactions: next };
+    });
+
+  const confirmPendingRemoveTabs = async () => {
+    const { pendingRemoveTabs, queryTransactions } = get();
     if (!pendingRemoveTabs) return;
 
-    removeTabWithoutConfirmation(pendingRemoveTabs.tabId, pendingRemoveTabs.options);
+    const { tabId, options } = pendingRemoveTabs;
+    const ids = Array.isArray(tabId) ? tabId : [tabId];
+    const transactions = ids.map((id) => queryTransactions.get(id))
+      .filter((state) => hasOpenTransaction(state?.status));
+    if (transactions.length && !pendingRemoveTabs.hasTransaction) {
+      set({ pendingRemoveTabs: { ...pendingRemoveTabs, hasTransaction: true } });
+      return;
+    }
+
+    const { closeQuerySession } = useDatabaseStore.getState();
+    await Promise.all(transactions.map((state) => closeQuerySession(state.sessionId, true)));
+
+    removeTabWithoutConfirmation(tabId, options);
     set({ pendingRemoveTabs: undefined });
   };
 
@@ -405,6 +438,8 @@ export const useAppTabStore = create<IAppTabStore>()((set, get) => {
     tabGroups: [],
     activeTabId: undefined,
     pendingRemoveTabs: undefined,
+    queryTransactions: new Map(),
+    setQueryTransaction,
     addTab,
     removeTab,
     reopenClosedTab,

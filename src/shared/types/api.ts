@@ -85,8 +85,8 @@ export interface WoodboxApi {
     prepareInitialWhere: (connectionId: string, request: Database.PrepareInitialWhereRequest) => Promise<Database.PreparedInitialWhere>;
     getTableData: (connectionId: string, params: Database.IParamsGetTableData) => Promise<Database.IDataTable>;
     getTableRowsCount: (connectionId: string, params: Database.IParamsGetTableRowsCount) => Promise<number>;
-    getQueryRowsCount: (connectionId: string, sql: string) => Promise<number>;
-    getExportPreview: (connectionId: string, params: Pick<Database.IExportDataParams, 'source'>) => Promise<Database.IExportDataPreview>;
+    getQueryRowsCount: (connectionId: string, sql: string, sessionId?: string) => Promise<number>;
+    getExportPreview: (connectionId: string, params: Pick<Database.IExportDataParams, 'source' | 'querySessionId'>) => Promise<Database.IExportDataPreview>;
     getTableColumns: (connectionId: string, filters: TableFilters) => Promise<Database.IColumnInfo[]>;
     getColumnGridData: (connectionId: string, filters: TableFilters) => Promise<ColumnGridData>;
     prepareInsertDml: (request: Database.PrepareInsertDmlRequest) => Promise<string>;
@@ -101,8 +101,11 @@ export interface WoodboxApi {
     getFunctionDefinition: (connectionId: string, filters: { schema: string; functionName: string; functionIdentityArguments?: string }) => Promise<{ definition: string }[]>;
     executeObjectCommand: (connectionId: string, command: Database.DatabaseObjectCommand) => Promise<void>;
     runSql: (connectionId: string, sql: string, options?: Database.IOptionsRunSql) => Promise<Database.IRunSqlResult[]>;
-    saveRowChanges: (connectionId: string, intent: RowChangesIntent) => Promise<SaveRowChangesResult>;
-    runExplainSql: (connectionId: string, sql: string, options?: Pick<Database.IOptionsRunSql, 'queryExecutionId'>) => Promise<IRunExplainResult[]>;
+    onQueryTransaction: (listener: (state: Database.QueryTransactionState) => void) => Unsubscribe;
+    finishQueryTransaction: (sessionId: string, revision: number, command: Database.QueryTransactionCommand) => Promise<Database.FinishQueryTransactionResult>;
+    closeQuerySession: (sessionId: string, seal?: boolean) => Promise<void>;
+    saveRowChanges: (connectionId: string, intent: RowChangesIntent, sessionId?: string) => Promise<SaveRowChangesResult>;
+    runExplainSql: (connectionId: string, sql: string, options?: Pick<Database.IOptionsRunSql, 'queryExecutionId' | 'querySessionId'>) => Promise<IRunExplainResult[]>;
     cancelExport: (connectionId: string, exportId: string) => Promise<boolean>;
     onExportProgress: (listener: (progress: Database.IExportProgress) => void) => Unsubscribe;
     exportData: (connectionId: string, params: Database.IExportDataParams) => Promise<Database.IExportDataResult>;

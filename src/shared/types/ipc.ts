@@ -65,6 +65,8 @@ export interface IpcRequests {
   '@get:table_triggers': WoodboxApi['database']['getTableTriggers'];
   '@get:function_definition': WoodboxApi['database']['getFunctionDefinition'];
   '@post:execute_object_command': WoodboxApi['database']['executeObjectCommand'];
+  '@post:finish_query_transaction': WoodboxApi['database']['finishQueryTransaction'];
+  '@delete:query_session': WoodboxApi['database']['closeQuerySession'];
   '@post:run_sql': WoodboxApi['database']['runSql'];
   '@post:save_row_changes': WoodboxApi['database']['saveRowChanges'];
   '@post:run_explain_sql': WoodboxApi['database']['runExplainSql'];
@@ -93,6 +95,7 @@ export interface IpcEvents {
   '@event:import_progress': Parameters<Parameters<WoodboxApi['database']['onImportProgress']>[0]>[0];
   '@event:export_progress': Parameters<Parameters<WoodboxApi['database']['onExportProgress']>[0]>[0];
   '@event:update_ignored': string;
+  '@event:query_transaction': Parameters<Parameters<WoodboxApi['database']['onQueryTransaction']>[0]>[0];
   '@event:server_output': Parameters<Parameters<WoodboxApi['database']['onServerOutput']>[0]>[0];
   '@event:update_available': Parameters<Parameters<WoodboxApi['updates']['onAvailable']>[0]>[0];
   '@event:update_download_progress': Parameters<Parameters<WoodboxApi['updates']['onProgress']>[0]>[0];

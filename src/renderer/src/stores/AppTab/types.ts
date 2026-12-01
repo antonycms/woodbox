@@ -1,13 +1,15 @@
-import type { InitialWhere } from '@shared/types/database';
+import type { InitialWhere, QueryTransactionState } from '@shared/types/database';
 export interface IAppTabStore {
   pendingRemoveTabs?: IPendingRemoveTabs;
+  queryTransactions: ReadonlyMap<string, QueryTransactionState>;
+  setQueryTransaction(tabId: string, state?: QueryTransactionState): void;
   restoreSession(session: {
     tabs: IAppTab[];
     tabGroups?: IAppTabGroup[];
     activeTabId?: string;
   }): void;
   cancelPendingRemoveTabs(): void;
-  confirmPendingRemoveTabs(): void;
+  confirmPendingRemoveTabs(): Promise<void>;
 
   readonly tabs: IAppTab[];
   readonly tabGroups: IAppTabGroup[];
@@ -90,6 +92,8 @@ export interface IAppTabsSession {
 export const APP_TABS_SESSION_STORAGE_KEY = 'app_tabs_session';
 
 export interface IPendingRemoveTabs {
+  hasTransaction: boolean;
+  hasUnsavedTab: boolean;
   tabId: string | string[];
   options?: IRemoveAppTabOptions;
 }

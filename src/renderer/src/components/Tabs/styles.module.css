@@ -153,6 +153,28 @@
   gap: 2px;
 }
 
+.tabLabel.withTitleIcon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0;
+  align-items: center;
+}
+
+.withTitleIcon .title,
+.withTitleIcon .subtitle {
+  grid-column: 2;
+}
+
+.titleIcon {
+  display: inline-flex;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.titleIcon:not(:empty) {
+  margin-inline-end: 4px;
+}
+
 .tabLabel.closable {
   margin-right: 6px;
 }

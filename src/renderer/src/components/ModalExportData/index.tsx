@@ -24,6 +24,7 @@ import styles from './styles.module.css';
 interface IModalExportDataProps {
   show?: boolean;
   idConnection?: string;
+  querySessionId?: string;
   source?: ExportDataSource;
   fileName?: string;
   onClose?(): void;
@@ -42,7 +43,7 @@ const FORMAT_ITEMS = Object.keys(FORMAT_LABELS).map((value) => ({ value }));
 const uniqueColumns = (columns: string[] = []) => [...new Set(columns.filter(Boolean))];
 
 export const ModalExportData = React.memo((props: IModalExportDataProps) => {
-  const { show, idConnection, source, fileName, onClose } = props;
+  const { show, idConnection, querySessionId, source, fileName, onClose } = props;
   const { t, language } = useI18nStore(
     useShallow((state) => ({ t: state.t, language: state.language })),
   );
@@ -146,6 +147,7 @@ export const ModalExportData = React.memo((props: IModalExportDataProps) => {
     try {
       const result = await exportData(idConnection, {
         exportId,
+        querySessionId,
         source,
         columns: selectedColumns,
         format,
@@ -189,6 +191,7 @@ export const ModalExportData = React.memo((props: IModalExportDataProps) => {
     idConnection,
     language,
     onClose,
+    querySessionId,
     selectedColumns,
     showToast,
     source,
@@ -246,7 +249,7 @@ export const ModalExportData = React.memo((props: IModalExportDataProps) => {
       setLoadingPreview(true);
 
       try {
-        const preview = await getExportDataPreview(idConnection, { source });
+        const preview = await getExportDataPreview(idConnection, { source, querySessionId });
         if (canceled) return;
 
         const nextColumns = uniqueColumns(preview.columns);
@@ -272,7 +275,7 @@ export const ModalExportData = React.memo((props: IModalExportDataProps) => {
     return () => {
       canceled = true;
     };
-  }, [getExportDataPreview, idConnection, show, showToast, source, t]);
+  }, [getExportDataPreview, idConnection, querySessionId, show, showToast, source, t]);
 
   return (
     <>

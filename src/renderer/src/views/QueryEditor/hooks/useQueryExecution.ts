@@ -4,6 +4,7 @@ import type { IEditorRef } from '@renderer/components/Editor';
 import type { ISortDirection } from '@renderer/components/Table/dtos';
 import type { Dialect } from '@shared/types/connections';
 import { generateHash } from '@shared/utils/string';
+import { useAppTabStore } from '@renderer/stores/AppTab';
 import { useDatabaseStore } from '@renderer/stores/Database';
 import { useI18nStore } from '@renderer/stores/I18n';
 import { getNextSort } from '@renderer/utils/tableSort';
@@ -21,6 +22,7 @@ import { useQueryCancellation } from './useQueryCancellation';
 import type { useQueryResults } from './useQueryResults';
 
 interface QueryExecutionOptions {
+  tabId: string;
   id_connection: string;
   dialect: Dialect;
   refEditor: React.RefObject<IEditorRef>;
@@ -31,20 +33,25 @@ interface QueryExecutionOptions {
 }
 
 export const useQueryExecution = ({
+  tabId,
   id_connection,
   dialect,
   refEditor,
   results,
 }: QueryExecutionOptions) => {
   const t = useI18nStore((state) => state.t);
-  const { runSql, cancelRunSql, runExplainSql } = useDatabaseStore(
+  const { runSql, cancelRunSql, runExplainSql, closeQuerySession, onQueryTransaction } = useDatabaseStore(
     useShallow((state) => ({
       runSql: state.runSql,
+      closeQuerySession: state.closeQuerySession,
+      onQueryTransaction: state.onQueryTransaction,
       cancelRunSql: state.cancelRunSql,
       runExplainSql: state.runExplainSql,
     })),
   );
   const { resultActiveTabId: activeTabId, querysResultData, beginResultExecution, getResultExecution } = results;
+  const setQueryTransaction = useAppTabStore((state) => state.setQueryTransaction);
+  const [sessionVersion, setSessionVersion] = React.useState(0);
   const pendingQueryIdsRef = React.useRef(new Set<string>());
   const editorExecutionRef = React.useRef<object | undefined>(undefined);
   const {
@@ -54,6 +61,39 @@ export const useQueryExecution = ({
     removeCancelingQueryId,
     wasQueryCanceled,
   } = useQueryCancellation();
+
+  const session = React.useMemo(
+    () => ({ id: globalThis.crypto.randomUUID(), closed: false }),
+    [id_connection, sessionVersion],
+  );
+
+  const endSession = React.useCallback(() => {
+    if (session.closed) return;
+    session.closed = true;
+    void closeQuerySession(session.id).catch(console.error);
+  }, [closeQuerySession, session]);
+
+  const reconnectSession = React.useCallback(() => {
+    endSession();
+    setSessionVersion((version) => version + 1);
+  }, [endSession]);
+
+  React.useEffect(() => {
+    session.closed = false;
+    const unsubscribe = onQueryTransaction((state) => {
+      if (!session.closed && state.sessionId === session.id) setQueryTransaction(tabId, state);
+    });
+    return () => {
+      unsubscribe();
+      setQueryTransaction(tabId);
+      endSession();
+    };
+  }, [endSession, onQueryTransaction, session, setQueryTransaction, tabId]);
+
+  const sessionOptions = () => {
+    if (session.closed) throw new Error(t('queryEditor.sessionClosed'));
+    return { querySessionId: session.id };
+  };
 
   type BatchExecution = {
     sql: string;
@@ -78,7 +118,7 @@ export const useQueryExecution = ({
         editorOffset: (params.editorOffset ?? 0) + statement.start,
         openNewTab: index > 0 || params.openNewTab,
       }, group);
-      if (!completed) break;
+      if (!completed || session.closed) break;
     }
   };
 
@@ -149,6 +189,7 @@ export const useQueryExecution = ({
       const statements = splitQuerySql(query, dialect);
       const batch = statements.length > 1;
       const sqlResults = await runSql(id_connection, preparedQuery, {
+        ...sessionOptions(),
         queryExecutionId,
         ...(group || batch ? { limit: 0 } : {}),
         ...(columnTypes?.length ? { columnTypes } : {}),
@@ -267,6 +308,7 @@ export const useQueryExecution = ({
 
     try {
       const [result] = await runExplainSql(id_connection, preparedQuery, {
+        ...sessionOptions(),
         queryExecutionId,
       });
 
@@ -364,6 +406,7 @@ export const useQueryExecution = ({
       const [
         { type, rows, columns, columns_info, column_sources_resolved, supports_row_management, row_management_table, affected_rows, auto_paginated, execution_time_ms },
       ] = await runSql(id_connection, preparedQuery, {
+        ...sessionOptions(),
         orderBy: tab.orderBy,
         queryExecutionId,
       });
@@ -442,6 +485,7 @@ export const useQueryExecution = ({
       const [
         { type, rows, columns, columns_info, column_sources_resolved, supports_row_management, row_management_table, affected_rows, auto_paginated, execution_time_ms },
       ] = await runSql(id_connection, preparedQuery, {
+        ...sessionOptions(),
         page: newPage,
         orderBy: lastTabResult.orderBy,
         columnTypes,
@@ -534,6 +578,7 @@ export const useQueryExecution = ({
       const [
         { type, rows, columns, columns_info, column_sources_resolved, supports_row_management, row_management_table, affected_rows, auto_paginated, execution_time_ms },
       ] = await runSql(id_connection, preparedQuery, {
+        ...sessionOptions(),
         page: 1,
         orderBy,
         columnTypes,
@@ -583,6 +628,8 @@ export const useQueryExecution = ({
 
   return {
     cancelingQueryIds,
+    reconnectSession,
+    querySessionId: session.id,
     executeQuery,
     executeExplainQuery,
     cancelResultQuery,

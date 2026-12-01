@@ -23,13 +23,14 @@ import { useQueryExecution } from './hooks/useQueryExecution';
 import { useQueryRequests } from './hooks/useQueryRequests';
 import { ModalQueryVariables } from './components/ModalQueryVariables';
 import { ModalConfirmProductionQuery } from './components/ModalConfirmProductionQuery';
+import { TransactionBar } from './components/TransactionBar';
 import { LateralBar } from './components/LateralBar';
 import { QueryResultContent } from './components/QueryResultContent';
 import { ModalServerOutput } from './components/ModalServerOutput';
 import type { IQueryEditorProps } from './dtos';
 import styles from './styles.module.css';
 
-export const QueryEditor = ({ id_connection, id_script, isActiveTab = true }: IQueryEditorProps) => {
+export const QueryEditor = ({ tabId, id_connection, id_script, isActiveTab = true }: IQueryEditorProps) => {
   const t = useI18nStore((state) => state.t);
 
   const onServerOutput = useDatabaseStore((state) => state.onServerOutput);
@@ -87,7 +88,7 @@ export const QueryEditor = ({ id_connection, id_script, isActiveTab = true }: IQ
   const results = useQueryResults(id_connection);
   
   const queryExecution = useQueryExecution({
-    id_connection, refEditor, results, dialect
+    tabId, id_connection, refEditor, results, dialect
   });
 
   const queryRequests = useQueryRequests({
@@ -109,6 +110,8 @@ export const QueryEditor = ({ id_connection, id_script, isActiveTab = true }: IQ
   } = results;
 
   const {
+    reconnectSession,
+    querySessionId,
     cancelingQueryIds,
     cancelResultQuery,
     refreshResultSqlTab,
@@ -444,6 +447,7 @@ export const QueryEditor = ({ id_connection, id_script, isActiveTab = true }: IQ
       <ModalExportData
         show={!!exportQuerySource}
         idConnection={id_connection}
+        querySessionId={querySessionId}
         source={exportQuerySource}
         fileName="query-result"
         onClose={closeExportModal}
@@ -487,6 +491,7 @@ export const QueryEditor = ({ id_connection, id_script, isActiveTab = true }: IQ
                   <QueryResultContent
                     data={data}
                     id_connection={id_connection}
+                    querySessionId={querySessionId}
                     references={tableReferences}
                     onScrollEnd={() => onScrollEnd(tab.idTab)}
                     onRefresh={() => refreshResultSqlTab(tab.idTab)}
@@ -522,6 +527,11 @@ export const QueryEditor = ({ id_connection, id_script, isActiveTab = true }: IQ
           </div>
         </ResizableContainer>
       )}
+      <TransactionBar
+        tabId={tabId}
+        isActive={isActiveTab}
+        onReconnect={reconnectSession}
+      />
     </div>
   );
 };

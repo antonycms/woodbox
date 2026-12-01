@@ -7,13 +7,14 @@ import { useToastStore } from '@renderer/stores/Toast';
 
 interface RowChangesPersistenceOptions {
   idConnection: string;
+  querySessionId?: string;
   context: unknown[];
   onSaved: (isCurrent: () => boolean) => void | Promise<void>;
 }
 
 // UI lifecycle only. Origin, identity, planning and SQL belong to the main service.
 export const useRowChangesPersistence = ({
-  idConnection, context, onSaved,
+  idConnection, querySessionId, context, onSaved,
 }: RowChangesPersistenceOptions) => {
   const saveRowChanges = useDatabaseStore((state) => state.saveRowChanges);
   const t = useI18nStore((state) => state.t);
@@ -34,10 +35,11 @@ export const useRowChangesPersistence = ({
     setSaving(true);
     const isCurrent = () => mountedRef.current && contextRef.current === renderContext;
     try {
-      const result = await saveRowChanges(idConnection, intent);
+      const result = await saveRowChanges(idConnection, intent, querySessionId);
       if (!isCurrent() || result.status === 'empty') return;
       if (result.status === 'rejected') {
         const description = result.reason === 'conflict' ? t('query.conflictingUpdates')
+          : result.reason === 'transaction-open' ? t('query.finishTransactionToSaveRows')
           : result.reason === 'update-only' ? t('query.joinUpdateOnly')
           : result.reason === 'no-primary-key' ? t('query.tableNoPrimaryKey', { table: result.table || '' })
           : result.reason === 'missing-primary-key' ? t('query.rowMissingPk', { pk: result.column || '' })

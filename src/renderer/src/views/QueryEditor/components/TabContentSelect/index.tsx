@@ -40,6 +40,7 @@ import { useQueryResultSources } from './hooks/useQueryResultSources';
 
 interface ITabContentSelectProps {
   id_connection: string;
+  querySessionId: string;
   data: IQueryResult;
   references: Map<string, IColumnReferenceInfo[]>;
   readOnly?: boolean;
@@ -62,6 +63,7 @@ type OpenTableWithFilterParams = {
 export const TabContentSelect = (props: ITabContentSelectProps) => {
   const {
     id_connection,
+    querySessionId,
     data,
     onScrollEnd,
     onSort,
@@ -145,6 +147,7 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
 
   const { saving, handleSave } = useQueryResultEditing({
     idConnection: id_connection,
+    querySessionId,
     data,
     readOnly,
     editedFieldsRows,
@@ -198,7 +201,7 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
 
     try {
       const preparedQuery = prepareQueryVariables(data.query, data.variableValues);
-      const total = await getQueryRowsCount(id_connection, preparedQuery);
+      const total = await getQueryRowsCount(id_connection, preparedQuery, querySessionId);
 
       setRowsCount(total);
     } catch (error: unknown) {
@@ -215,6 +218,7 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
     id_connection,
     data.query,
     data.variableValues,
+    querySessionId,
     data.loading,
     loadingRowsCount,
     getQueryRowsCount,
@@ -603,6 +607,7 @@ export const TabContentSelect = (props: ITabContentSelectProps) => {
       <ModalExportData
         show={showExportModal}
         idConnection={id_connection}
+        querySessionId={querySessionId}
         source={exportSource}
         fileName="query-result"
         onClose={closeExportModal}

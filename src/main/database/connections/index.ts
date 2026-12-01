@@ -23,6 +23,8 @@ import {
   isReactNativeBridgeDialect,
 } from '../utils/reactNativeBridge';
 
+import { invalidateQuerySessions } from '../execution/querySessions';
+
 const activeConnections: IConnection[] = [];
 const connectionTunnels = new WeakMap<Knex, SshTunnel>();
 const destroyConnectionInstance = async (instance: Knex) => {
@@ -68,6 +70,7 @@ export const clearServerOutput = async (connectionId: string) => {
 };
 
 export const closeAllConnections = async () => {
+  await invalidateQuerySessions();
   await Promise.allSettled(pendingConnections.values());
   await Promise.all(
     activeConnections.map(async (connection) => {
@@ -83,7 +86,7 @@ export const closeAllConnections = async () => {
   activeConnections.splice(0);
 };
 
-const makeConnectionInstance = async (config: IConnectionConfig, noPool?: boolean) => {
+const makeConnectionInstance = async (config: IConnectionConfig, noPool?: boolean, poolMax = 6) => {
   const { id, dialect } = config;
   const adapter = getDialectAdapter(dialect);
   const connectionConfig = adapter.getConnectionConfig(config);
@@ -100,7 +103,7 @@ const makeConnectionInstance = async (config: IConnectionConfig, noPool?: boolea
     ? undefined
     : {
         min: 0,
-        max: 6,
+        max: poolMax,
         createTimeoutMillis: 3000,
         acquireTimeoutMillis: 30000,
         idleTimeoutMillis: 30000,
@@ -215,6 +218,38 @@ export const testConnection = async (config: IConnectionTest) => {
   }
 };
 
+export const openQuerySession = async (connectionId: string) => {
+  const config = await getInternalConnectionSaved(connectionId);
+  if (!config) throw new Error('Configuração da conexão não encontrada.');
+
+  // A bridge não oferece uma sessão física isolada por aba.
+  if (isReactNativeBridgeDialect(config.dialect)) return undefined;
+  // A second SQLite in-memory connection would open a different database.
+  if (config.dialect === 'sqlite' && (config.database === ':memory:' || !config.database)) {
+    return undefined;
+  }
+
+  const instance = await makeConnectionInstance(config, false, 1);
+  try {
+    const physical: object = await instance.client.acquireConnection();
+    const connection: IConnection = { id: connectionId, instance, dialect: config.dialect };
+    return {
+      connection,
+      physical,
+      close: async () => {
+        try {
+          await instance.client.releaseConnection(physical);
+        } finally {
+          await destroyConnectionInstance(instance);
+        }
+      },
+    };
+  } catch (error) {
+    await destroyConnectionInstance(instance);
+    throw error;
+  }
+};
+
 const makeConnection = async (connectionId: string) => {
   const config = await getInternalConnectionSaved(connectionId);
 
@@ -250,6 +285,7 @@ const makeConnection = async (connectionId: string) => {
 };
 
 export const closeConnection = async (connectionId: string) => {
+  await invalidateQuerySessions(connectionId);
   const pendingConnection = pendingConnections.get(connectionId);
 
   if (pendingConnection) {

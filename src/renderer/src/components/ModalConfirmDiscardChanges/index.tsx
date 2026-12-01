@@ -10,6 +10,9 @@ import { useThemeStore } from '@renderer/stores/Theme';
 const ModalConfirmDiscardChanges = ({
   show,
   message,
+  title,
+  confirmLabel,
+  loading,
   onCancel,
   onConfirm,
 }: IModalConfirmDiscardChangesProps) => {
@@ -18,11 +21,11 @@ const ModalConfirmDiscardChanges = ({
 
   return (
     <Modal
-      title={t('modal.discardPendingChanges')}
+      title={title || t('modal.discardPendingChanges')}
       width="520px"
       show={show}
-      closeOutside
-      onClose={onCancel}
+      closeOutside={!loading}
+      onClose={loading ? undefined : onCancel}
     >
       <Text userSelect={false} color={colors.color}>{message || t('message.discardPendingChanges')}</Text>
 
@@ -40,6 +43,7 @@ const ModalConfirmDiscardChanges = ({
           sm={4}
           md={3}
           onClick={onCancel}
+          disabled={loading}
           color={colors.cancelButtonColor}
           backgroundColor={colors.cancelButtonBackgroundColor}
         >
@@ -51,10 +55,12 @@ const ModalConfirmDiscardChanges = ({
           sm={4}
           md={3}
           onClick={onConfirm}
+          loading={loading}
+          disabled={loading}
           color={colors.saveButtonColor}
           backgroundColor={colors.saveButtonBackgroundColor}
         >
-          {t('common.proceed')}
+          {confirmLabel || t('common.proceed')}
         </Button>
       </Row>
     </Modal>
@@ -64,6 +70,9 @@ const ModalConfirmDiscardChanges = ({
 interface IModalConfirmDiscardChangesProps {
   show?: boolean;
   message?: string;
+  title?: string;
+  confirmLabel?: string;
+  loading?: boolean;
   onCancel(): void;
   onConfirm(): void;
 }

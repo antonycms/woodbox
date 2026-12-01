@@ -30,7 +30,8 @@ export type RowChangesRejection =
   | 'conflict'
   | 'update-only'
   | 'no-primary-key'
-  | 'missing-primary-key';
+  | 'missing-primary-key'
+  | 'transaction-open';
 
 export type SaveRowChangesResult =
   | { status: 'saved' }

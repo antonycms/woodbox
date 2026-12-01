@@ -208,11 +208,26 @@ export type ExportDataSource =
     })
   | { type: 'query'; sql: string; orderBy?: IOrderBy[] };
 
+export type QueryTransactionStatus = 'idle' | 'open' | 'aborted' | 'lost';
+
+export type QueryTransactionCommand = 'COMMIT' | 'ROLLBACK';
+export type FinishQueryTransactionResult = 'finished' | 'busy' | 'stale';
+
+export interface QueryTransactionState {
+  sessionId: string;
+  status: QueryTransactionStatus;
+  revision: number;
+  busy: boolean;
+  startedAt?: number;
+  lastActivityAt?: number;
+}
+
 export interface IOptionsRunSql {
   limit?: number;
   page?: number;
   orderBy?: IOrderBy[];
   queryExecutionId?: string;
+  querySessionId?: string;
   columnTypes?: { name: string; type?: string }[];
 }
 
@@ -260,6 +275,7 @@ export interface IExportProgress {
 }
 
 export interface IExportDataParams {
+  querySessionId?: string;
   exportId: string;
   source: ExportDataSource;
   columns: string[];

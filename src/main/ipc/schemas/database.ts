@@ -36,13 +36,14 @@ export const objectCommand = z.discriminatedUnion('type', [
 export const runSqlOptions = z.object({
   limit: z.number().optional(), page: z.number().optional(), orderBy: orderBy.optional(),
   queryExecutionId: z.string().optional(),
+  querySessionId: z.string().uuid().optional(),
   columnTypes: z.array(z.object({ name: z.string(), type: z.string().optional() })).optional(),
 });
 const exportSource = z.union([
   tableReadFilters.extend({ type: z.literal('table'), orderBy: orderBy.optional() }),
   z.object({ type: z.literal('query'), sql: z.string(), orderBy: orderBy.optional() }),
 ]);
-export const exportPreview = z.object({ source: exportSource });
+export const exportPreview = z.object({ source: exportSource, querySessionId: z.string().uuid().optional() });
 export const exportData = exportPreview.extend({
   exportId: z.string().uuid(),
   columns: z.array(z.string()), format: z.enum(['csv', 'json', 'jsonl', 'xlsx', 'clipboard']),

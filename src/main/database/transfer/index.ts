@@ -7,12 +7,14 @@ import type {
 } from '@shared/types/database';
 import { exportRowsToFile } from '../../files/exportData';
 import { getConnection } from '../connections';
+import { withExecutionConnection } from '../execution';
+import { prepareUserSqlStatement } from '../utils/sql';
 import { getDialectAdapter } from '../dialects';
 import { emitEvent } from '../../utils/emitEvent';
 import { ExportCanceledError } from '../../files/exportData/cancellation';
 import { getExportSql } from '../utils/exportSql';
 
-type IExportPreviewParams = Pick<IExportDataParams, 'source'>;
+type IExportPreviewParams = Pick<IExportDataParams, 'source' | 'querySessionId'>;
 
 const getSerializedExportResult = (
   adapter: ReturnType<typeof getDialectAdapter>,
@@ -33,20 +35,21 @@ const getSerializedExportResult = (
 
 export const getExportDataPreview = async (
   connectionId: string,
-  { source }: IExportPreviewParams,
-) => {
-  const connection = await getConnection(connectionId);
-  const { instance, dialect } = connection;
+  { source, querySessionId }: IExportPreviewParams,
+) => withExecutionConnection(connectionId, source.type === 'query' ? querySessionId : undefined, async ({
+  instance, dialect,
+}, physical) => {
   const adapter = getDialectAdapter(dialect);
   const sql = getExportSql(source, adapter.quoteIdentifier, { limit: 10, offset: 0 });
-  const raw = await instance.raw(sql);
+  const query = instance.raw(prepareUserSqlStatement(dialect, sql));
+  const raw = await (physical ? query.connection(physical) : query);
   const result = getSerializedExportResult(adapter, raw, sql);
 
   return {
     columns: result.columns,
     rows: result.rows.slice(0, 10),
   };
-};
+});
 
 const activeExports = new Map<string, { connectionId: string; canceled: boolean; publishing: boolean }>();
 
@@ -59,7 +62,7 @@ export const cancelExport = (connectionId: string, exportId: string) => {
 
 export const exportData = async (
   connectionId: string,
-  { source, columns, format, batchSize = 1000, fileName, exportId }: IExportDataParams,
+  { source, querySessionId, columns, format, batchSize = 1000, fileName, exportId }: IExportDataParams,
 ) => {
   if (!columns?.length) throw new Error('Selecione ao menos uma coluna para exportar.');
   if (!exportId || activeExports.has(exportId)) throw new Error('Exportação inválida.');
@@ -80,35 +83,38 @@ export const exportData = async (
 
   try {
     report('preparing');
-    const { instance, dialect } = await getConnection(connectionId);
-    checkCanceled();
-    const adapter = getDialectAdapter(dialect);
     const safeBatchSize = Math.max(1, Math.min(Math.floor(Number(batchSize)) || 1000, 100000));
-    const eachRowsBatch = async (callback: (batch: Record<string, unknown>[]) => Promise<void>) => {
+    const sessionId = source.type === 'query' ? querySessionId : undefined;
+    return await withExecutionConnection(connectionId, sessionId, async ({ instance, dialect }, physical) => {
       checkCanceled();
-      report('exporting');
-      for (let page = 1; ; page += 1) {
+      const adapter = getDialectAdapter(dialect);
+      const eachRowsBatch = async (callback: (batch: Record<string, unknown>[]) => Promise<void>) => {
         checkCanceled();
-        const sql = getExportSql(source, adapter.quoteIdentifier, {
-          limit: safeBatchSize,
-          offset: (page - 1) * safeBatchSize,
-        });
-        const raw = await instance.raw(sql);
-        checkCanceled();
-        const batch = getSerializedExportResult(adapter, raw, sql).rows;
-        if (!batch.length) break;
-        await callback(batch);
-        rows += batch.length;
         report('exporting');
-        await new Promise<void>((resolve) => setImmediate(resolve));
-        checkCanceled();
-        if (batch.length < safeBatchSize) break;
-      }
-      report('finalizing');
-      return rows;
-    };
+        for (let page = 1; ; page += 1) {
+          checkCanceled();
+          const sql = getExportSql(source, adapter.quoteIdentifier, {
+            limit: safeBatchSize,
+            offset: (page - 1) * safeBatchSize,
+          });
+          const query = instance.raw(prepareUserSqlStatement(dialect, sql));
+          const raw = await (physical ? query.connection(physical) : query);
+          checkCanceled();
+          const batch = getSerializedExportResult(adapter, raw, sql).rows;
+          if (!batch.length) break;
+          await callback(batch);
+          rows += batch.length;
+          report('exporting');
+          await new Promise<void>((resolve) => setImmediate(resolve));
+          checkCanceled();
+          if (batch.length < safeBatchSize) break;
+        }
+        report('finalizing');
+        return rows;
+      };
 
-    return await exportRowsToFile({ columns, format, fileName }, eachRowsBatch, checkCanceled, beginPublishing);
+      return exportRowsToFile({ columns, format, fileName }, eachRowsBatch, checkCanceled, beginPublishing);
+    });
   } catch (error) {
     if (error instanceof ExportCanceledError) return { canceled: true, rows };
     throw error;

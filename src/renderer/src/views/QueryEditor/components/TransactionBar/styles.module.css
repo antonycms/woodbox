@@ -1,0 +1,22 @@
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 2px 10px;
+  border-top: 1px solid;
+  user-select: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.actions > button {
+  width: auto;
+  padding-inline: 10px;
+  white-space: nowrap;
+}

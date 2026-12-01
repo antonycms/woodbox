@@ -43,7 +43,7 @@ export const useRestoreTabsFromStorage = () => {
 
           restoredTabs.push({
             ...tab,
-            component: ({ isActiveTab }) => <QueryEditor isActiveTab={isActiveTab} id_connection={id_connection} id_script={id_script} />,
+            component: ({ isActiveTab }) => <QueryEditor tabId={tab.id} isActiveTab={isActiveTab} id_connection={id_connection} id_script={id_script} />,
           });
         }
 

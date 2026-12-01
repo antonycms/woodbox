@@ -6,6 +6,7 @@ import { prepareQueryVariables } from '../../../utils/queryVariables';
 
 interface UseQueryResultEditingParams {
   idConnection: string;
+  querySessionId: string;
   data: IQueryResult;
   readOnly?: boolean;
   editedFieldsRows: Map<React.Key, Record<string, unknown>>;
@@ -16,11 +17,12 @@ interface UseQueryResultEditingParams {
 }
 
 export const useQueryResultEditing = ({
-  idConnection, data, readOnly, editedFieldsRows, droppedRows, newRows, resetRows, onRefresh,
+  idConnection, querySessionId, data, readOnly, editedFieldsRows, droppedRows, newRows, resetRows, onRefresh,
 }: UseQueryResultEditingParams) => {
   const { saving, save } = useRowChangesPersistence({
     idConnection,
-    context: [idConnection, data.rows, data.columns, data.columns_info, data.query,
+    querySessionId,
+    context: [idConnection, querySessionId, data.rows, data.columns, data.columns_info, data.query,
       data.variableValues, data.queryExecutionId, data.date_run, data.type, !!data.loading, !!readOnly],
     onSaved: () => { resetRows(); onRefresh(); },
   });

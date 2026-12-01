@@ -190,6 +190,41 @@ const isDataModifyingSqlKeyword = (keyword?: string) => {
   );
 };
 
+export const readTransactionCommand = (sql: string, dialect: Dialect) => {
+  const statement = dialect === 'mysql'
+    ? sql.replace(/^\s*#.*$/gm, '').replace(/\/\*!\d*([\s\S]*?)\*\//g, '$1')
+    : sql;
+  let command = readNextSqlKeyword(statement, 0);
+  if (!command) return;
+  let next = readNextSqlKeyword(statement, command.endIndex);
+
+  if (command.keyword === 'begin' || (command.keyword === 'start' && next?.keyword === 'transaction')) {
+    return { type: 'begin' } as const;
+  }
+  if (['rollback', 'abort', 'commit', 'end'].includes(command.keyword)) {
+    if (next?.keyword === 'work' || next?.keyword === 'transaction') {
+      next = readNextSqlKeyword(statement, next.endIndex);
+    }
+    if (next?.keyword === 'prepared') return;
+    if (next?.keyword === 'and') {
+      if (readNextSqlKeyword(statement, next.endIndex)?.keyword === 'chain') return { type: 'begin' } as const;
+    }
+    if (next?.keyword !== 'to') return { type: 'end' } as const;
+    command = next;
+    next = readNextSqlKeyword(statement, command.endIndex);
+  }
+
+  if (!['savepoint', 'release', 'to'].includes(command.keyword)) return;
+  const offset = skipSqlIgnorable(statement,
+    command.keyword !== 'savepoint' && next?.keyword === 'savepoint' ? next.endIndex : command.endIndex,
+  );
+  const quotedEnd = skipSqlQuotedValue(statement, offset);
+  const name = (quotedEnd > offset
+    ? statement.slice(offset + 1, quotedEnd - 1).replace(/(["'`])\1/g, '$1')
+    : readNextSqlKeyword(statement, offset)?.keyword)?.toLowerCase();
+  return name ? { type: command.keyword as 'savepoint' | 'release' | 'to', name } : undefined;
+};
+
 const readNextSqlKeyword = (sql: string, startIndex: number) => {
   const index = skipSqlIgnorable(sql, startIndex);
   const match = /^[a-z_][a-z0-9_$]*/i.exec(sql.slice(index));

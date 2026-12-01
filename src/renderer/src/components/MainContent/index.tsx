@@ -14,6 +14,7 @@ import { useI18nStore } from '@renderer/stores/I18n';
 import { useWorkspaceStore } from '@renderer/stores/Workspace';
 import { copyToClipboard } from '@renderer/utils/methods';
 import { IContextMenuOption } from '@renderer/components/ContextMenu';
+import { TransactionTabIcon } from '@renderer/components/TransactionTabIcon';
 import styles from './styles.module.css';
 
 const getTabConnectionId = (data?: IAppTabData) => {
@@ -75,6 +76,7 @@ export const MainContent = () => {
       groupId,
       title,
       unsaved,
+      titleIcon: data?.type === 'query-editor' ? <TransactionTabIcon tabId={id} /> : undefined,
       component,
       subtitle: subtitle || connectionNameById.get(getTabConnectionId(data)),
     }));
@@ -201,4 +203,5 @@ export const MainContent = () => {
 interface IMainSplitTab
   extends Pick<IAppTab, 'id' | 'groupId' | 'title' | 'subtitle' | 'unsaved' | 'component'> {
   idTab: string;
+  titleIcon?: React.ReactNode;
 }

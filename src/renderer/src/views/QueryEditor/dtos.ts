@@ -57,6 +57,7 @@ export interface IQueryExplainResult {
 export type IDataUpdateabResult = Partial<IDataMakeTabResult> & { captureRows?: boolean };
 
 export interface IQueryEditorProps {
+  tabId: string;
   isActiveTab?: boolean;
   id_connection: string;
   id_script?: string;
