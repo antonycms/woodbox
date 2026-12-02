@@ -182,9 +182,21 @@ const TreeView = <Data,>(props: ITreeViewProps<Data>) => {
       return new Promise<boolean>((resolve) => {
         requestAnimationFrame(() => {
           const element = document.getElementById(`item_treeview_id_${id}`);
+          const scrollContainer = containerRef.current?.parentElement;
 
-          if (options?.focus !== false) element?.focus();
-          element?.scrollIntoView({ block: 'center' });
+          if (options?.focus !== false) element?.focus({ preventScroll: true });
+          if (element && scrollContainer) {
+            const itemRect = element.getBoundingClientRect();
+            const containerRect = scrollContainer.getBoundingClientRect();
+
+            scrollContainer.scrollBy({
+              top:
+                itemRect.top -
+                containerRect.top -
+                scrollContainer.clientTop +
+                (itemRect.height - scrollContainer.clientHeight) / 2,
+            });
+          }
           resolve(!!element);
         });
       });
