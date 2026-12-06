@@ -42,7 +42,7 @@ function createWindow() {
 
   mainWindow.on('close', () => {
     const isMaximized = mainWindow.isMaximized();
-    const bounds = mainWindow.getBounds();
+    const bounds = mainWindow.getNormalBounds();
     saveWindowState({ ...bounds, isMaximized });
   });
 
