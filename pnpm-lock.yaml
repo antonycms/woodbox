@@ -22,10 +22,10 @@ importers:
         version: 3.0.25(zod@4.4.3)
       '@electron-toolkit/preload':
         specifier: ^3.0.2
-        version: 3.0.2(electron@45.3.2)
+        version: 3.0.2(electron@45.6.1)
       '@electron-toolkit/utils':
         specifier: ^4.0.0
-        version: 4.0.0(electron@45.3.2)
+        version: 4.0.0(electron@45.6.1)
       '@openrouter/ai-sdk-provider':
         specifier: ^3.0.0
         version: 3.0.0(ai@7.0.55(zod@4.4.3))(zod@4.4.3)
@@ -36,8 +36,8 @@ importers:
         specifier: ^11.0.2
         version: 11.0.2
       electron-updater:
-        specifier: 7.0.0-alpha.13
-        version: 7.0.0-alpha.13
+        specifier: 7.0.0-alpha.16
+        version: 7.0.0-alpha.16
       exceljs:
         specifier: ^4.4.0
         version: 4.4.0
@@ -130,11 +130,11 @@ importers:
         specifier: ^12.11.2
         version: 12.11.2(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       electron:
-        specifier: ^45.3.2
-        version: 45.3.2
+        specifier: ^45.6.1
+        version: 45.6.1
       electron-builder:
-        specifier: 27.0.0-alpha.14
-        version: 27.0.0-alpha.14(electron-builder-squirrel-windows@27.0.0-alpha.14)
+        specifier: 27.0.0-alpha.17
+        version: 27.0.0-alpha.17(electron-builder-squirrel-windows@27.0.0-alpha.17)
       electron-vite:
         specifier: ^6.0.0
         version: 6.0.0(vite@8.3.8(@types/node@26.1.1)(jiti@2.7.0))
@@ -402,8 +402,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@electron-internal/extract-zip@1.0.4':
-    resolution: {integrity: sha512-Zr1Vs7E9tpCNhZHDAbFVXc2gEVCG9RqPDjrno5+bdgB6LRAuvgyMHJut4NCVyYwtAieapMzc3fiQ3CSTi75ARg==}
+  '@electron-internal/extract-zip@1.0.11':
+    resolution: {integrity: sha512-CJnEAEpghOV29cBCQCLUptZOwW4ttzFuSvGsRHwSbbSb03C/mo5crmt8Q3dpS1AC2L/KtYS3I1R+DSAHaUzZjA==}
     engines: {node: '>=22.12.0'}
 
   '@electron-toolkit/preload@3.0.2':
@@ -430,10 +430,6 @@ packages:
     resolution: {integrity: sha512-LoKJUXNiJ4JM8IIrUltSHI+8pkogaGj5wmJx81jE/Wk3g2w1/kfMbTEKNoY5kitGE8hiC12h32R/1SlywFtxXg==}
     engines: {node: '>=22.12.0'}
     hasBin: true
-
-  '@electron/get@5.0.0':
-    resolution: {integrity: sha512-pjoBpru1KdEtcExBnuHAP1cAc/5faoedw0hzJkL3o4/IJp7HNF1+fbrdxT3gMYRX2oJfvnA/WXeCTVQpYYxyJA==}
-    engines: {node: '>=22.12.0'}
 
   '@electron/get@5.1.0':
     resolution: {integrity: sha512-3kSBtG8ObcTVfXanm5vVJ6UnBLEVmVsRk1M+vGqCuMBV+XLCbJYuWQful+yIy0GQDsSlK0kHEriEHn7SPk4EnA==}
@@ -833,8 +829,8 @@ packages:
   '@types/node@18.19.130':
     resolution: {integrity: sha512-GRaXQx6jGfL8sKfaIDD6OupbIHBr9jv7Jnaml9tB7l4v068PAOXqfcujMMo5PhbIs6ggR1XODELqahT2R8v0fg==}
 
-  '@types/node@24.13.3':
-    resolution: {integrity: sha512-Dh8vAsV36ig5wa9OX4pXvMc9D3Veibfw2wix0CUwYODLD8nkj9UsLjASr49nPg+2eKzxhBV+v7L8pXvT4e639Q==}
+  '@types/node@24.19.4':
+    resolution: {integrity: sha512-s04odlR3ksJrLu7QLi+pddkWLD0RmSbcP9KuWn2/ozQKAp/YgwBC/6x9kJj8yAzZnGPfxePm7zm7nysVPCRagw==}
 
   '@types/node@26.1.1':
     resolution: {integrity: sha512-nxAkRSVkN1Y0JC1W8ky/fTfkGsMmcrRsbx+3XoZE+rMOX71kLYTV7fLXpqud1GpbpP5TuffXFqfX7fH2GgZREw==}
@@ -1055,12 +1051,12 @@ packages:
     resolution: {integrity: sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==}
     engines: {node: '>=8'}
 
-  app-builder-lib@27.0.0-alpha.14:
-    resolution: {integrity: sha512-N6LQKOe+JFavyJlo+bwevRgOB5Gy4yXmuY4y/ngMfqfHN5Eif1McY2xQ3RpVFhbQHT31dF1gI+0EzkZtULRF3g==}
+  app-builder-lib@27.0.0-alpha.17:
+    resolution: {integrity: sha512-rZsDUxSbcodx+cxf8dNV98GU4dW110GuX8Cpb9T8IHfmu3IGlXc4VPyc9lNdUnAFi+aWFbQ7Jxqx7dWcf2Vh1g==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
-      dmg-builder: 27.0.0-alpha.14
-      electron-builder-squirrel-windows: 27.0.0-alpha.14
+      dmg-builder: 27.0.0-alpha.17
+      electron-builder-squirrel-windows: 27.0.0-alpha.17
 
   archiver-utils@2.1.0:
     resolution: {integrity: sha512-bEL/yUb/fNNiNTuUz979Z0Yg5L+LzLxGJz8x79lYmR54fmTIb6ob/hNQgkQnIUDWIFjZVQwl9Xs356I6BAMHfw==}
@@ -1154,10 +1150,6 @@ packages:
     resolution: {integrity: sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==}
     engines: {node: 20 || >=22}
 
-  brace-expansion@5.0.8:
-    resolution: {integrity: sha512-JZyDyq3D4AUifKTPOB7DELf6XsB3WdPuNxCtob1vFXPsSXhdAiHBWJ/tJ8HAc9aH84BK+5JFZLNkJKx3G9kzQg==}
-    engines: {node: 20 || >=22}
-
   browserslist@4.28.7:
     resolution: {integrity: sha512-JxV13hNrFxqjOc8alRbq9dK1MM79NEXYpma2B2J4wAtpWS5zIEIKqWPGCl7N4o7Uc7B7itylh7SuDujATRyyTw==}
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
@@ -1184,12 +1176,12 @@ packages:
     resolution: {integrity: sha512-lHblz4ahamxpTmnsk+MNTRWsjYKv965MwOrSJyeD588rR3Jcu7swE+0wN5F+PbL5cjgu/9ObkhfzEPuofEMwLA==}
     engines: {node: '>=10.0.0'}
 
-  builder-util-runtime@10.0.0-alpha.13:
-    resolution: {integrity: sha512-vDCUuc9+uxkSX0L22GIf67X0pAin2pKSulQ3pLWrKGrHspfPNv/f4LhE5ZPMDGaeeUWS7HlUgcIIxiCGgrckdA==}
+  builder-util-runtime@10.0.0-alpha.16:
+    resolution: {integrity: sha512-wrXWckv51UDaOczrXuLb2CZsdBk8KepTrujeg34WzbNcK+nlEP4Khz+7UG1JU1q8Zhos7aAsu0wJkq5oxCeP8g==}
     engines: {node: '>=22.12.0'}
 
-  builder-util@27.0.0-alpha.14:
-    resolution: {integrity: sha512-uQru8EF6t1tewPZU243gZCMl5Y5frDU/AWDciflQRJDCDBePc66Olgw4jAaLN/2HUIxaihBIPpqziwiSOL1Tag==}
+  builder-util@27.0.0-alpha.17:
+    resolution: {integrity: sha512-z/ZDTruTfh5tKekIuo/RiO8+Bnj7iRZWKTYwIxnh4um5yMoRNGG/WgLlUoxJTmgHHuRJ4t3Lg0oILlbhz/dlOw==}
     engines: {node: '>=22.12.0'}
 
   bytestreamjs@2.0.1:
@@ -1400,8 +1392,8 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  dmg-builder@27.0.0-alpha.14:
-    resolution: {integrity: sha512-lNC/N4YUxoBwsrkmrEkAdnDcNw/lCJqh0O7nD+G7FUewRsV/3pGuD5zrJFBMoETmtd84VU59+itKcLHjonLI0A==}
+  dmg-builder@27.0.0-alpha.17:
+    resolution: {integrity: sha512-WZdTDJpFGmg+8LyZlO1zomrhKOM6BDfQmjM2rFNKLrfHa0HRWC21BDzD5rG5rzkmPAmkmdQ5vdqMe89SpkU/9Q==}
     engines: {node: '>=22.12.0'}
 
   dompurify@3.4.8:
@@ -1429,22 +1421,22 @@ packages:
   duplexer2@0.1.4:
     resolution: {integrity: sha512-asLFVfWWtJ90ZyOUHMqk7/S2w2guQKxUI2itj3d92ADHhxUSbCMGi1f1cBcJ7xM1To+pE/Khbwo1yuNbMEPKeA==}
 
-  ejs@3.1.10:
-    resolution: {integrity: sha512-UeJmFfOrAQS8OJWPZ4qtgHyWExa088/MtK5UEyoJGFH67cDEXkZSviOiKRCZ4Xij0zxI3JECgYs3oKx+AizQBA==}
-    engines: {node: '>=0.10.0'}
+  ejs@7.0.2:
+    resolution: {integrity: sha512-LcDSEP6Oclb9sTiSyG0MpG0RuKvLDRxCOOt+2sIk+kdk1rMkFU8SRnT0qaNt5zvU0LOV1YXXOvIoZL/sKwabvw==}
+    engines: {node: '>=0.12.18'}
     hasBin: true
 
-  electron-builder-squirrel-windows@27.0.0-alpha.14:
-    resolution: {integrity: sha512-jwanBVhVl6o5sdjtD/FFnqkx41k8X0WWYLbipmyaQrn7sZ5fGYmKmpnESxIDePtBJ5+cY+4QPknfrpt7VDkN2w==}
+  electron-builder-squirrel-windows@27.0.0-alpha.17:
+    resolution: {integrity: sha512-6NBM92hepKnPXzzKv8CenG31pXD3g1DFQDB4kib04bGYScv1ZQjPAvyfxLk5QeZog/Nw3uQhmhHzLjrs1Q4I+g==}
     engines: {node: '>=22.12.0'}
 
-  electron-builder@27.0.0-alpha.14:
-    resolution: {integrity: sha512-wQPyIJV3xTZlTkbi37bVsqbXQIykHdDNPi45RpnkisfyBYS51eRlMmyZBLhBONAEiad865rbnJZIfkslyNkATg==}
+  electron-builder@27.0.0-alpha.17:
+    resolution: {integrity: sha512-kSIJccuubCyeQLXno+DyShMTMHFgnTEKcY5TQIaxBfD2JDr0pjjzWP9Ay/1KgCbXIq2IitlJYfsSdbT+5pvWDA==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
-  electron-publish@27.0.0-alpha.14:
-    resolution: {integrity: sha512-DIcBMqsxWQon6mG99nZojft1NX0WefFFjn62iNgH9TtzlWnutzwr+fS96b3av28rYNcuMuBaCrdI7GlqRTx+Ew==}
+  electron-publish@27.0.0-alpha.17:
+    resolution: {integrity: sha512-taQFOGejDacBlKgC+lWBDk2CjoZijMBLU4/9GJUpHD+16hw6qJL87pOMZuoPWSiUk+SDahnovUIiRtesRwhq1g==}
     engines: {node: '>=22.12.0'}
 
   electron-store@11.0.2:
@@ -1454,8 +1446,8 @@ packages:
   electron-to-chromium@1.5.396:
     resolution: {integrity: sha512-yHiw2Y3C3H9U6TMbOfoWK/BPreiOPXRfTWPBwQBoZG6/8TB6eOPnsy5oaRYuatR7Fw2SJ4kKforgufeo7fq0EQ==}
 
-  electron-updater@7.0.0-alpha.13:
-    resolution: {integrity: sha512-4iwA2lenYGrvUcjqGX5Dyfk2B7s7bpZ25GU7GvEYxJ6o32txWl/FuQWF9wd1uXg3QjyZk5GjpauJiHZD4NR06A==}
+  electron-updater@7.0.0-alpha.16:
+    resolution: {integrity: sha512-rEUnPr+lsHyn2Mks+mtG4fDkQR89BSKU2mdMZuno1X3baHGQsEyrfFa1f29m51k23M0ANciVoUd4pWWLSXx/Gw==}
     engines: {node: '>=22.12.0'}
 
   electron-vite@6.0.0:
@@ -1469,8 +1461,8 @@ packages:
       '@swc/core':
         optional: true
 
-  electron@45.3.2:
-    resolution: {integrity: sha512-bPO0MMvJCdKdPfXgd3ES8zupu+ocr6XmSuRGwyZazTiigTz8jE7rwukSkck0iomS6UZeFuCwzu0uanMD/D34uw==}
+  electron@45.6.1:
+    resolution: {integrity: sha512-HgOQLBBGC7adDbgrU/d75XczdR/MFledQootE+nLeXieizOCKaY32LmSb5yzz8MD7R4ILv8FF4ygkl8YmXk8Lw==}
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
@@ -1564,9 +1556,6 @@ packages:
 
   file-uri-to-path@1.0.0:
     resolution: {integrity: sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==}
-
-  filelist@1.0.6:
-    resolution: {integrity: sha512-5giy2PkLYY1cP39p17Ech+2xlpTRL9HLspOfEgm0L6CwBXBTgsK5ou0JtzYuepxkaQ/tvhCFIJ5uXo0OrM2DxA==}
 
   form-data@4.0.6:
     resolution: {integrity: sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==}
@@ -1745,11 +1734,6 @@ packages:
     resolution: {integrity: sha512-FFUtZMpoZ8RqHS3XeXEmHWLA4thH+ZxCv2lOiPIn1Xc7CxrqhWzNSDzD+/chS/zbYezmiwWLdQC09JdQKmthOw==}
     engines: {node: '>=20'}
 
-  jake@10.9.4:
-    resolution: {integrity: sha512-wpHYzhxiVQL+IV05BLE2Xn34zW1S223hvjtqk0+gsPrwd/8JNLXJgZZM/iPFsYc1xyphF+6M6EvdE5E9MBGkDA==}
-    engines: {node: '>=10'}
-    hasBin: true
-
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
@@ -1759,6 +1743,10 @@ packages:
 
   js-yaml@4.3.0:
     resolution: {integrity: sha512-1td788aAnnZ5qs7V2QIRl1owjtYpbKt749Y3xauqQgwIIGF/xXWz1wMTEBx5O3LK3lXLVuqXPdPxj2BoFHaW9Q==}
+    hasBin: true
+
+  js-yaml@4.3.2:
+    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
     hasBin: true
 
   jsesc@3.1.0:
@@ -2016,10 +2004,6 @@ packages:
   mimic-response@3.1.0:
     resolution: {integrity: sha512-z0yWI+4FDrrweS8Zmt4Ej5HdJmky15+L2e6Wgn3+iK5fWzb6T3fhNFq2+MeTRb064c6Wr4N/wv0DzQTjNzHNGQ==}
     engines: {node: '>=10'}
-
-  minimatch@10.2.5:
-    resolution: {integrity: sha512-MULkVLfKGYDFYejP07QOurDLLQpcjk7Fw+7jXS2R2czRQzR56yHRveU5NDJEOviH+hETZKSkIk5c+T23GjFUMg==}
-    engines: {node: 18 || 20 || >=22}
 
   minimatch@11.0.8:
     resolution: {integrity: sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==}
@@ -2459,10 +2443,6 @@ packages:
     resolution: {integrity: sha512-wPldCk3asibAjQ/kziWQQt1Wh3PgDFpC0XpwclzKcdT1vql6KeYxf5LIt4nlFkUeR8WuphYMKqUA56X4rjbfgQ==}
     engines: {node: '>=10.16.0'}
 
-  stat-mode@1.0.0:
-    resolution: {integrity: sha512-jH9EhtKIjuXZ2cWxmXS8ZP80XyC3iasQxMDV8jzhNJpfDb7VbQLVW4Wvsxz9QZvzV+G4YoSfBUVKDOyxLzi/sg==}
-    engines: {node: '>= 6'}
-
   string-width@4.2.3:
     resolution: {integrity: sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==}
     engines: {node: '>=8'}
@@ -2516,6 +2496,10 @@ packages:
   tar@7.5.22:
     resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
     engines: {node: '>=18'}
+
+  tar@8.1.3:
+    resolution: {integrity: sha512-fHIMw03Uyq1N9ZKZhNjz3lEgr/vvZ8FtkVMxkXVSNFnNGZiSeEelLsP3RkVEq8kZbyT7u8schJSKAuMZpyOIEg==}
+    engines: {node: '>=22'}
 
   tarn@3.1.2:
     resolution: {integrity: sha512-3RTvqKZcK/17jnJ8rMKFXbyNogywTs1z0gVPPwFsJGX46rkmUHOdIaSQ/aVO1rS7nH+soiXiWk7rvUXxndm8Dg==}
@@ -2580,8 +2564,8 @@ packages:
   undici-types@5.26.5:
     resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
 
-  undici-types@7.18.2:
-    resolution: {integrity: sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==}
+  undici-types@7.24.6:
+    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
 
   undici-types@8.3.0:
     resolution: {integrity: sha512-j375ScV60dom+YkPFIfTLcOiPxkN/buHz5GobjLhixFuANaNs3C9l4GmrWqejgXWJ7BbJcFYpTEUkS1Ge8bpZQ==}
@@ -2892,7 +2876,7 @@ snapshots:
       '@aws-sdk/credential-provider-process': 3.972.84
       '@aws-sdk/credential-provider-sso': 3.973.18
       '@aws-sdk/credential-provider-web-identity': 3.972.90
-      '@aws-sdk/nested-clients': 3.997.48
+      '@aws-sdk/nested-clients': 3.998.3
       '@aws-sdk/types': 3.975.1
       '@smithy/core': 3.40.0
       '@smithy/credential-provider-imds': 4.5.2
@@ -2919,7 +2903,7 @@ snapshots:
   '@aws-sdk/credential-provider-sso@3.973.18':
     dependencies:
       '@aws-sdk/core': 3.981.0
-      '@aws-sdk/nested-clients': 3.997.48
+      '@aws-sdk/nested-clients': 3.998.3
       '@aws-sdk/token-providers': 3.1150.0
       '@aws-sdk/types': 3.975.1
       '@smithy/core': 3.40.0
@@ -2967,7 +2951,7 @@ snapshots:
   '@aws-sdk/token-providers@3.1150.0':
     dependencies:
       '@aws-sdk/core': 3.981.0
-      '@aws-sdk/nested-clients': 3.997.48
+      '@aws-sdk/nested-clients': 3.998.3
       '@aws-sdk/types': 3.975.1
       '@smithy/core': 3.40.0
       '@smithy/types': 4.20.0
@@ -3127,19 +3111,19 @@ snapshots:
   '@biomejs/cli-win32-x64@2.5.5':
     optional: true
 
-  '@electron-internal/extract-zip@1.0.4': {}
+  '@electron-internal/extract-zip@1.0.11': {}
 
-  '@electron-toolkit/preload@3.0.2(electron@45.3.2)':
+  '@electron-toolkit/preload@3.0.2(electron@45.6.1)':
     dependencies:
-      electron: 45.3.2
+      electron: 45.6.1
 
   '@electron-toolkit/tsconfig@2.0.0(@types/node@26.1.1)':
     dependencies:
       '@types/node': 26.1.1
 
-  '@electron-toolkit/utils@4.0.0(electron@45.3.2)':
+  '@electron-toolkit/utils@4.0.0(electron@45.6.1)':
     dependencies:
-      electron: 45.3.2
+      electron: 45.6.1
 
   '@electron/asar@4.3.2':
     dependencies:
@@ -3147,19 +3131,6 @@ snapshots:
       minimatch: 11.0.8
 
   '@electron/fuses@2.1.3': {}
-
-  '@electron/get@5.0.0':
-    dependencies:
-      debug: 4.4.3
-      env-paths: 3.0.0
-      graceful-fs: 4.2.11
-      progress: 2.0.3
-      semver: 7.8.5
-      sumchecker: 3.0.1
-    optionalDependencies:
-      undici: 7.29.0
-    transitivePeerDependencies:
-      - supports-color
 
   '@electron/get@5.1.0':
     dependencies:
@@ -3582,9 +3553,9 @@ snapshots:
     dependencies:
       undici-types: 5.26.5
 
-  '@types/node@24.13.3':
+  '@types/node@24.19.4':
     dependencies:
-      undici-types: 7.18.2
+      undici-types: 7.24.6
 
   '@types/node@26.1.1':
     dependencies:
@@ -3737,7 +3708,7 @@ snapshots:
     dependencies:
       color-convert: 2.0.1
 
-  app-builder-lib@27.0.0-alpha.14(dmg-builder@27.0.0-alpha.14)(electron-builder-squirrel-windows@27.0.0-alpha.14):
+  app-builder-lib@27.0.0-alpha.17(dmg-builder@27.0.0-alpha.17)(electron-builder-squirrel-windows@27.0.0-alpha.17):
     dependencies:
       '@electron/asar': 4.3.2
       '@electron/fuses': 2.1.3
@@ -3751,17 +3722,17 @@ snapshots:
       '@types/fs-extra': 9.0.13
       ajv: 8.20.0
       asn1js: 3.0.10
-      builder-util: 27.0.0-alpha.14
-      builder-util-runtime: 10.0.0-alpha.13
+      builder-util: 27.0.0-alpha.17
+      builder-util-runtime: 10.0.0-alpha.16
       chromium-pickle-js: 0.2.0
       ci-info: 4.3.1
       debug: 4.4.3
-      dmg-builder: 27.0.0-alpha.14(electron-builder-squirrel-windows@27.0.0-alpha.14)
+      dmg-builder: 27.0.0-alpha.17(electron-builder-squirrel-windows@27.0.0-alpha.17)
       dotenv: 17.4.2
       dotenv-expand: 13.0.0
-      ejs: 3.1.10
-      electron-builder-squirrel-windows: 27.0.0-alpha.14(dmg-builder@27.0.0-alpha.14)
-      electron-publish: 27.0.0-alpha.14
+      ejs: 7.0.2
+      electron-builder-squirrel-windows: 27.0.0-alpha.17(dmg-builder@27.0.0-alpha.17)
+      electron-publish: 27.0.0-alpha.17
       fs-extra: 11.4.1
       hosted-git-info: 4.1.0
       isbinaryfile: 5.0.7
@@ -3769,13 +3740,13 @@ snapshots:
       js-yaml: 4.3.0
       json5: 2.2.3
       lazy-val: 1.0.5
-      minimatch: 10.2.5
+      minimatch: 11.0.8
       pkijs: 3.4.0
       plist: 3.1.0
       proper-lockfile: 4.1.2
       resedit: 3.1.1
       semver: 7.7.4
-      tar: 7.5.22
+      tar: 8.1.3
       temp-file: 3.4.0
       tiny-async-pool: 1.3.0
       undici: 7.30.2
@@ -3895,10 +3866,6 @@ snapshots:
     dependencies:
       balanced-match: 4.0.4
 
-  brace-expansion@5.0.8:
-    dependencies:
-      balanced-match: 4.0.4
-
   browserslist@4.28.7:
     dependencies:
       baseline-browser-mapping: 2.11.3
@@ -3923,7 +3890,7 @@ snapshots:
   buildcheck@0.0.7:
     optional: true
 
-  builder-util-runtime@10.0.0-alpha.13:
+  builder-util-runtime@10.0.0-alpha.16:
     dependencies:
       '@noble/hashes': 2.2.0
       debug: 4.4.3
@@ -3931,10 +3898,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  builder-util@27.0.0-alpha.14:
+  builder-util@27.0.0-alpha.17:
     dependencies:
       '@types/debug': 4.1.13
-      builder-util-runtime: 10.0.0-alpha.13
+      builder-util-runtime: 10.0.0-alpha.16
       chalk: 4.1.2
       cross-spawn: 7.0.6
       debug: 4.4.3
@@ -3944,7 +3911,6 @@ snapshots:
       js-yaml: 4.3.0
       sanitize-filename: 1.6.4
       source-map-support: 0.5.21
-      stat-mode: 1.0.0
       temp-file: 3.4.0
       tiny-async-pool: 1.3.0
     transitivePeerDependencies:
@@ -4127,11 +4093,11 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  dmg-builder@27.0.0-alpha.14(electron-builder-squirrel-windows@27.0.0-alpha.14):
+  dmg-builder@27.0.0-alpha.17(electron-builder-squirrel-windows@27.0.0-alpha.17):
     dependencies:
-      app-builder-lib: 27.0.0-alpha.14(dmg-builder@27.0.0-alpha.14)(electron-builder-squirrel-windows@27.0.0-alpha.14)
-      builder-util: 27.0.0-alpha.14
-      builder-util-runtime: 10.0.0-alpha.13
+      app-builder-lib: 27.0.0-alpha.17(dmg-builder@27.0.0-alpha.17)(electron-builder-squirrel-windows@27.0.0-alpha.17)
+      builder-util: 27.0.0-alpha.17
+      builder-util-runtime: 10.0.0-alpha.16
       fs-extra: 11.4.1
       js-yaml: 4.3.0
     transitivePeerDependencies:
@@ -4167,27 +4133,25 @@ snapshots:
     dependencies:
       readable-stream: 2.3.8
 
-  ejs@3.1.10:
-    dependencies:
-      jake: 10.9.4
+  ejs@7.0.2: {}
 
-  electron-builder-squirrel-windows@27.0.0-alpha.14(dmg-builder@27.0.0-alpha.14):
+  electron-builder-squirrel-windows@27.0.0-alpha.17(dmg-builder@27.0.0-alpha.17):
     dependencies:
-      app-builder-lib: 27.0.0-alpha.14(dmg-builder@27.0.0-alpha.14)(electron-builder-squirrel-windows@27.0.0-alpha.14)
-      builder-util: 27.0.0-alpha.14
+      app-builder-lib: 27.0.0-alpha.17(dmg-builder@27.0.0-alpha.17)(electron-builder-squirrel-windows@27.0.0-alpha.17)
+      builder-util: 27.0.0-alpha.17
     transitivePeerDependencies:
       - dmg-builder
       - supports-color
 
-  electron-builder@27.0.0-alpha.14(electron-builder-squirrel-windows@27.0.0-alpha.14):
+  electron-builder@27.0.0-alpha.17(electron-builder-squirrel-windows@27.0.0-alpha.17):
     dependencies:
-      app-builder-lib: 27.0.0-alpha.14(dmg-builder@27.0.0-alpha.14)(electron-builder-squirrel-windows@27.0.0-alpha.14)
-      builder-util: 27.0.0-alpha.14
-      builder-util-runtime: 10.0.0-alpha.13
+      app-builder-lib: 27.0.0-alpha.17(dmg-builder@27.0.0-alpha.17)(electron-builder-squirrel-windows@27.0.0-alpha.17)
+      builder-util: 27.0.0-alpha.17
+      builder-util-runtime: 10.0.0-alpha.16
       chalk: 4.1.2
       ci-info: 4.4.0
-      dmg-builder: 27.0.0-alpha.14(electron-builder-squirrel-windows@27.0.0-alpha.14)
-      electron-publish: 27.0.0-alpha.14
+      dmg-builder: 27.0.0-alpha.17(electron-builder-squirrel-windows@27.0.0-alpha.17)
+      electron-publish: 27.0.0-alpha.17
       fs-extra: 11.4.1
       simple-update-notifier: 2.0.0
       yargs: 17.7.3
@@ -4195,15 +4159,15 @@ snapshots:
       - electron-builder-squirrel-windows
       - supports-color
 
-  electron-publish@27.0.0-alpha.14:
+  electron-publish@27.0.0-alpha.17:
     dependencies:
       '@aws-sdk/credential-provider-ini': 3.973.19
       '@aws-sdk/credential-provider-sso': 3.973.18
       '@aws-sdk/nested-clients': 3.997.48
       '@types/fs-extra': 9.0.13
       aws4: 1.13.2
-      builder-util: 27.0.0-alpha.14
-      builder-util-runtime: 10.0.0-alpha.13
+      builder-util: 27.0.0-alpha.17
+      builder-util-runtime: 10.0.0-alpha.16
       chalk: 4.1.2
       form-data: 4.0.6
       fs-extra: 11.4.1
@@ -4219,14 +4183,13 @@ snapshots:
 
   electron-to-chromium@1.5.396: {}
 
-  electron-updater@7.0.0-alpha.13:
+  electron-updater@7.0.0-alpha.16:
     dependencies:
-      builder-util-runtime: 10.0.0-alpha.13
+      builder-util-runtime: 10.0.0-alpha.16
       fs-extra: 11.4.1
-      js-yaml: 4.3.0
+      js-yaml: 4.3.2
       lazy-val: 1.0.5
       lodash.escaperegexp: 4.1.2
-      lodash.isequal: 4.5.0
       semver: 7.7.4
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
@@ -4244,11 +4207,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  electron@45.3.2:
+  electron@45.6.1:
     dependencies:
-      '@electron-internal/extract-zip': 1.0.4
-      '@electron/get': 5.0.0
-      '@types/node': 24.13.3
+      '@electron-internal/extract-zip': 1.0.11
+      '@electron/get': 5.1.0
+      '@types/node': 24.19.4
     transitivePeerDependencies:
       - supports-color
 
@@ -4326,10 +4289,6 @@ snapshots:
 
   file-uri-to-path@1.0.0: {}
 
-  filelist@1.0.6:
-    dependencies:
-      minimatch: 5.1.9
-
   form-data@4.0.6:
     dependencies:
       asynckit: 0.4.0
@@ -4342,7 +4301,7 @@ snapshots:
 
   fs-extra@10.1.0:
     dependencies:
-      graceful-fs: 4.2.11
+      graceful-fs: 4.2.12
       jsonfile: 6.2.1
       universalify: 2.0.1
 
@@ -4503,17 +4462,15 @@ snapshots:
 
   isexe@4.0.0: {}
 
-  jake@10.9.4:
-    dependencies:
-      async: 3.2.6
-      filelist: 1.0.6
-      picocolors: 1.1.1
-
   jiti@2.7.0: {}
 
   js-tokens@4.0.0: {}
 
   js-yaml@4.3.0:
+    dependencies:
+      argparse: 2.0.1
+
+  js-yaml@4.3.2:
     dependencies:
       argparse: 2.0.1
 
@@ -4701,10 +4658,6 @@ snapshots:
   mimic-function@5.0.1: {}
 
   mimic-response@3.1.0: {}
-
-  minimatch@10.2.5:
-    dependencies:
-      brace-expansion: 5.0.8
 
   minimatch@11.0.8:
     dependencies:
@@ -5161,8 +5114,6 @@ snapshots:
       cpu-features: 0.0.10
       nan: 2.29.0
 
-  stat-mode@1.0.0: {}
-
   string-width@4.2.3:
     dependencies:
       emoji-regex: 8.0.0
@@ -5227,6 +5178,8 @@ snapshots:
       minipass: 7.1.3
       minizlib: 3.1.0
       yallist: 5.0.0
+
+  tar@8.1.3: {}
 
   tarn@3.1.2: {}
 
@@ -5299,7 +5252,7 @@ snapshots:
 
   undici-types@5.26.5: {}
 
-  undici-types@7.18.2: {}
+  undici-types@7.24.6: {}
 
   undici-types@8.3.0: {}
 

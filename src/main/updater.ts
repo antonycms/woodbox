@@ -139,6 +139,7 @@ addListener('@post:download_update', downloadUpdate);
 addListener('@post:quit_and_install_update', quitAndInstallUpdate);
 
 const configureAutoUpdater = (autoUpdater: AppUpdater) => {
+  autoUpdater.crossOriginHeaders = () => [];
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallEvent = 'manual';
 

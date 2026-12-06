@@ -50,7 +50,7 @@ appImage:
   artifactName: ${name}-${version}.${ext}
   compression: zstd
 toolsets:
-  appimage: "1.2.0"
+  appimage: "1.2.1"
 publish:
   provider: github
   owner: antonycms
