@@ -39,8 +39,11 @@ export function useDropdownFixedPosition({
     let animationFrameId: number | undefined;
     let resizeObserver: ResizeObserver | undefined;
 
+    // The Input container includes its trailing icons; the native input alone does not.
+    const getAnchor = () => anchorRef.current?.parentElement ?? anchorRef.current;
+
     const updatePosition = () => {
-      const anchor = anchorRef.current;
+      const anchor = getAnchor();
       if (!anchor) return;
 
       const rect = anchor.getBoundingClientRect();
@@ -87,9 +90,10 @@ export function useDropdownFixedPosition({
     window.addEventListener('resize', requestPositionUpdate);
     window.addEventListener('scroll', requestPositionUpdate, true);
 
-    if (window.ResizeObserver && anchorRef.current) {
+    const anchor = getAnchor();
+    if (window.ResizeObserver && anchor) {
       resizeObserver = new ResizeObserver(requestPositionUpdate);
-      resizeObserver.observe(anchorRef.current);
+      resizeObserver.observe(anchor);
     }
 
     return () => {

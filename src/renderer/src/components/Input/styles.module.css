@@ -22,6 +22,14 @@
   border-radius: 4px;
 }
 
+.inputContainer:has(> .input:not(.hidden):focus-visible) {
+  outline: 2px solid var(--input-focus-color, currentColor);
+}
+
+.input:not(.hidden):focus-visible {
+  outline: none;
+}
+
 .input::-webkit-input-placeholder {
   color: var(--placeholderColor);
 }
@@ -34,14 +42,20 @@
   text-align: center;
 }
 
+.input:has(+ .iconContainer) {
+  min-width: 0;
+  padding-inline-end: 4px;
+}
+
 .iconContainer {
-  right: 8px;
-  position: absolute;
+  flex: none;
+  align-self: stretch;
+  margin-inline-start: auto;
+  padding-inline-end: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 100%;
 }
 
 .input.hidden {

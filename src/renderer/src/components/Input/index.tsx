@@ -34,6 +34,8 @@ export const Input = (props: IInputProps) => {
     disabled,
     readOnly,
     autoFocus,
+    tabIndex,
+    autoComplete,
     useFakeInputToValidate,
     children,
     idContainer,
@@ -61,7 +63,10 @@ export const Input = (props: IInputProps) => {
     [theme.requiredColor],
   );
 
-  const inputContainerStyle = React.useMemo(() => ({ backgroundColor }), [backgroundColor]);
+  const inputContainerStyle = React.useMemo(
+    () => ({ backgroundColor, '--input-focus-color': color }) as React.CSSProperties,
+    [backgroundColor, color],
+  );
 
   const inputStyle = React.useMemo(() => {
     return {
@@ -102,6 +107,8 @@ export const Input = (props: IInputProps) => {
           <input
             ref={ref}
             autoFocus={autoFocus}
+            tabIndex={tabIndex}
+            autoComplete={autoComplete}
             disabled={disabled}
             readOnly={readOnly}
             id={id}
@@ -129,7 +136,12 @@ export const Input = (props: IInputProps) => {
           />
 
           {!!Icon && (
-            <div className={styles.iconContainer}>
+            <div
+              className={styles.iconContainer}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) document.getElementById(id)?.focus();
+              }}
+            >
               <Icon />
             </div>
           )}
@@ -196,6 +208,7 @@ export type IInputProps = IGridSystem & {
   label?: string;
   labelColor?: string;
   autoFocus?: boolean;
+  tabIndex?: number;
   onClick?: React.MouseEventHandler<HTMLInputElement>;
   onFocus?: React.FocusEventHandler<HTMLInputElement>;
   onBlur?: React.FocusEventHandler<HTMLInputElement>;

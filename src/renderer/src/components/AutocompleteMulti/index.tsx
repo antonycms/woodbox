@@ -295,7 +295,7 @@ export function AutocompleteMulti<T = unknown>(props: IAutocompleteMultiProps<T>
       onFocus={openDropdown}
       onChange={onInput}
       onKeyDown={onKeyDown}
-      style={{ paddingRight: clearable ? '50px' : '30px', textOverflow: 'ellipsis' }}
+      style={{ textOverflow: 'ellipsis' }}
       icon={() => {
         if (loading) {
           return (
