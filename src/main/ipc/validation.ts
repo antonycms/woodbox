@@ -10,6 +10,16 @@ import {
 
 const id = z.string().min(1);
 
+const mcpIdentifier = z.string().min(1).max(512);
+const mcpAccessBase = z.object({ connectionId: id, allowed: z.boolean() });
+const mcpTableAccess = mcpAccessBase.extend({ schema: mcpIdentifier.optional(), table: mcpIdentifier });
+const mcpAccessChange = z.discriminatedUnion('kind', [
+  mcpAccessBase.extend({ kind: z.literal('connection') }),
+  mcpAccessBase.extend({ kind: z.literal('schema'), schema: mcpIdentifier }),
+  mcpTableAccess.extend({ kind: z.literal('table') }),
+  mcpTableAccess.extend({ kind: z.literal('column'), column: mcpIdentifier }),
+]);
+
 const schemas = {
   '@get:config_connections_saved': z.tuple([]),
   '@get:config_connection_saved': z.tuple([id]),
@@ -35,6 +45,19 @@ const schemas = {
   '@post:snippets': z.tuple([snippet]),
   '@post:update_snippet': z.tuple([id, snippet]),
   '@delete:snippet': z.tuple([id]),
+  '@get:mcp_settings': z.tuple([]),
+  '@get:mcp_status': z.tuple([]),
+  '@post:start_mcp': z.tuple([z.discriminatedUnion('auth', [
+    z.strictObject({
+      port: z.number().int().min(1).max(65535),
+      auth: z.literal('token'),
+      token: z.string().min(16).max(512).regex(/^[A-Za-z0-9._~+/-]+=*$/),
+    }),
+    z.strictObject({ port: z.number().int().min(1).max(65535), auth: z.literal('none') }),
+  ])]),
+  '@post:stop_mcp': z.tuple([]),
+  '@get:mcp_access': z.tuple([]),
+  '@post:update_mcp_access': z.tuple([z.array(mcpAccessChange).min(1)]),
   '@get:ai_providers': z.tuple([]),
   '@post:ai_providers': z.tuple([provider]),
   '@post:update_ai_provider': z.tuple([id, provider]),

@@ -2,6 +2,8 @@ import './storage';
 import './files';
 import './ai';
 import './codex';
+import './mcp';
+import { stopMcp } from './mcp/service';
 import './reactNativeBridge';
 import * as path from 'path';
 import { pathToFileURL } from 'node:url';
@@ -98,6 +100,7 @@ const startupReady = app.whenReady().then(() => {
  * Close DBs active connections before quit app.
  */
 app.on('before-quit', async () => {
+  await stopMcp();
   await closeAllConnections();
 });
 

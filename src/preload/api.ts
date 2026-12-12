@@ -34,6 +34,15 @@ export const api: WoodboxApi = {
     edit: request('@post:update_snippet'),
     remove: request('@delete:snippet'),
   },
+  mcp: {
+    getSettings: request('@get:mcp_settings'),
+    getStatus: request('@get:mcp_status'),
+    onStatusChanged: subscribe('@event:mcp_status_changed'),
+    start: request('@post:start_mcp'),
+    stop: request('@post:stop_mcp'),
+    getAccess: request('@get:mcp_access'),
+    updateAccess: request('@post:update_mcp_access'),
+  },
   aiProviders: {
     list: request('@get:ai_providers'),
     add: request('@post:ai_providers'),

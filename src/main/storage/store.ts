@@ -29,6 +29,10 @@ import {
 import { getModule as getModuleImportConnections } from './modules/importProjects';
 import { getModule as getModuleExportProjects } from './modules/exportProjects';
 
+import { initialValue as mcp_access, getModule as getModuleMcp } from './modules/mcp';
+
+import { initialValue as mcp_server, getModule as getModuleMcpServer } from './modules/mcp_server';
+
 const store = new Store<Record<string, unknown>>({
   schema: {
     projects,
@@ -40,8 +44,14 @@ const store = new Store<Record<string, unknown>>({
     ssh_hosts,
     window_state,
     update_preferences,
+    mcp_access,
+    mcp_server,
   },
 });
+
+export const mcpServerSettings = getModuleMcpServer(store);
+
+export const { get: getMcpAccess, update: updateMcpAccess } = getModuleMcp(store);
 
 export const {
   getFingerprint: getSshHostFingerprint,

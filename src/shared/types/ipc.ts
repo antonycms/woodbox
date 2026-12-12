@@ -25,6 +25,12 @@ export interface IpcRequests {
   '@post:snippets': WoodboxApi['snippets']['add'];
   '@post:update_snippet': WoodboxApi['snippets']['edit'];
   '@delete:snippet': WoodboxApi['snippets']['remove'];
+  '@get:mcp_settings': WoodboxApi['mcp']['getSettings'];
+  '@get:mcp_status': WoodboxApi['mcp']['getStatus'];
+  '@post:start_mcp': WoodboxApi['mcp']['start'];
+  '@post:stop_mcp': WoodboxApi['mcp']['stop'];
+  '@get:mcp_access': WoodboxApi['mcp']['getAccess'];
+  '@post:update_mcp_access': WoodboxApi['mcp']['updateAccess'];
   '@get:ai_providers': WoodboxApi['aiProviders']['list'];
   '@post:ai_providers': WoodboxApi['aiProviders']['add'];
   '@post:update_ai_provider': WoodboxApi['aiProviders']['edit'];
@@ -92,6 +98,7 @@ export interface IpcRequests {
 }
 
 export interface IpcEvents {
+  '@event:mcp_status_changed': boolean;
   '@event:import_progress': Parameters<Parameters<WoodboxApi['database']['onImportProgress']>[0]>[0];
   '@event:export_progress': Parameters<Parameters<WoodboxApi['database']['onExportProgress']>[0]>[0];
   '@event:update_ignored': string;

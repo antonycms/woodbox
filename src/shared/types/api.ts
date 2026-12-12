@@ -6,6 +6,7 @@ import type * as Database from './database';
 import type { ColumnGridData } from './databaseStructure';
 import type * as Imports from './imports';
 import type * as AI from './ai';
+import type { McpAccessChange, McpConnectionAccess, McpServerSettings, McpStatus, StartMcpRequest } from './mcp';
 import type * as Bridge from './reactNativeBridge';
 import type * as Compare from './databaseCompare';
 import type * as Updates from './updates';
@@ -47,6 +48,15 @@ export interface WoodboxApi {
     add: (data: Workspace.ISnippet) => Promise<void>;
     edit: (id: string, data: Workspace.ISnippet) => Promise<void>;
     remove: (id: string) => Promise<void>;
+  };
+  mcp: {
+    getStatus(): Promise<McpStatus>;
+    onStatusChanged(callback: (running: boolean) => void): () => void;
+    getSettings(): Promise<McpServerSettings>;
+    start(request: StartMcpRequest): Promise<McpStatus>;
+    stop(): Promise<McpStatus>;
+    getAccess(): Promise<McpConnectionAccess[]>;
+    updateAccess(changes: McpAccessChange[]): Promise<McpConnectionAccess[]>;
   };
   aiProviders: {
     list: () => Promise<AI.IAIProviderPublic[]>;
