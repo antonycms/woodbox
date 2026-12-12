@@ -9,6 +9,8 @@ export const Button = React.memo((props: IButtonProps) => {
   const {
     children,
     title,
+    tabIndex,
+    'aria-expanded': ariaExpanded,
     justifyContent,
     backgroundColor,
     color,
@@ -53,6 +55,8 @@ export const Button = React.memo((props: IButtonProps) => {
       <button
         onContextMenu={onContextMenu}
         title={title}
+        tabIndex={tabIndex}
+        aria-expanded={ariaExpanded}
         type={type}
         onClick={onClick}
         form={form}
@@ -97,6 +101,8 @@ export interface IButtonProps extends IGridSystem {
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
   onDoubleClick?: React.MouseEventHandler<HTMLButtonElement>;
   title?: string;
+  tabIndex?: number;
+  'aria-expanded'?: React.AriaAttributes['aria-expanded'];
   className?: string;
   form?: string;
   disabled?: boolean;
