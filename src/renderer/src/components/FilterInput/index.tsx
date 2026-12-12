@@ -311,7 +311,11 @@ export default function FilterInput({
   }, [isHistoryOpen]);
 
   const input = (
-    <div ref={containerRef} className={styles.container}>
+    <div
+      ref={containerRef}
+      className={styles.container}
+      style={{ '--filter-input-focus-color': resolvedInputStyle.color } as React.CSSProperties}
+    >
       <input
         ref={inputRef}
         autoFocus={autoFocus}

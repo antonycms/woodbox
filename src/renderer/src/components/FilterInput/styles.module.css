@@ -15,6 +15,16 @@
   gap: 2px;
 }
 
+.container:has(> .input:focus-visible) {
+  border-radius: 4px;
+  outline: 2px solid var(--filter-input-focus-color, currentColor);
+  outline-offset: -2px;
+}
+
+.container > .input:focus-visible {
+  outline: none;
+}
+
 .input {
   flex: 1;
   min-width: 0;
