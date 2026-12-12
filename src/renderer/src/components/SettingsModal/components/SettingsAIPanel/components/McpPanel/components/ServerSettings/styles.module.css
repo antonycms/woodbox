@@ -1,0 +1,57 @@
+.server {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--ai-border);
+  border-radius: 7px;
+}
+
+.server .row {
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.serverInfo,
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.status::before {
+  content: "";
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--ai-muted);
+}
+
+.status[data-running="true"]::before {
+  background: var(--ai-accent);
+}
+
+.server label:has(+ div > .addressInput),
+.server .addressInput {
+  pointer-events: none;
+  user-select: none;
+}
+
+.server .addressInput {
+  font-family: monospace;
+}
+
+.startForm {
+  display: grid;
+  gap: 8px;
+}
+
+.notice {
+  border-left: 2px solid var(--ai-accent);
+  padding-left: 7px;
+}

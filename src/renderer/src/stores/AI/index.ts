@@ -57,6 +57,13 @@ export const useAIStore = create<IAIStore>()((set, get) => ({
     set({ aiChats: await window.api.aiChats.list() });
   },
 
+  getMcpSettings: () => window.api.mcp.getSettings(),
+  getMcpStatus: () => window.api.mcp.getStatus(),
+  onMcpStatusChanged: (callback) => window.api.mcp.onStatusChanged(callback),
+  startMcp: (request) => window.api.mcp.start(request),
+  stopMcp: () => window.api.mcp.stop(),
+  getMcpAccess: () => window.api.mcp.getAccess(),
+  updateMcpAccess: (change) => window.api.mcp.updateAccess(change),
   testAIProvider: (...args) => window.api.aiProviders.test(...args),
   readAIChatImage: (...args) => window.api.aiChats.readImage(...args),
   sendAIChatMessage: (data) => window.api.aiChats.sendMessage({

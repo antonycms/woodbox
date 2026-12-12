@@ -1,0 +1,76 @@
+.permissions {
+  display: grid;
+  gap: 14px;
+
+  gap: 8px;
+}
+
+.permissions .row {
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.connections {
+  border: 1px solid var(--ai-border);
+  border-radius: 6px;
+}
+
+.connection {
+  padding: 6px 10px;
+}
+
+.connection + .connection {
+  border-top: 1px solid var(--ai-border);
+}
+
+.connection > .row {
+  min-height: 28px;
+}
+
+.restrictions {
+  display: grid;
+  gap: 6px;
+  padding: 8px 0 8px 18px;
+}
+
+.exact {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.exact svg {
+  width: 15px;
+  height: 15px;
+}
+
+.exact:hover,
+.exact[aria-pressed="true"] {
+  opacity: 1;
+  color: var(--ai-accent);
+}
+
+.permissions .accessHeading {
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.connection .restrictionToggle {
+  border: 1px solid var(--ai-border);
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.connection .restrictionToggle:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -1,0 +1,32 @@
+.panel {
+  display: grid;
+  gap: 14px;
+}
+
+.panel h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.panel p {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.panel label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.panel input[type="checkbox"] {
+  flex: none;
+  color-scheme: dark;
+}

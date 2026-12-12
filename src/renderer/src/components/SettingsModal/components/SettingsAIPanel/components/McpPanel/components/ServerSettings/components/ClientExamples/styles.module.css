@@ -1,0 +1,62 @@
+.serverDetails {
+  border-top: 1px solid var(--ai-border);
+  padding-top: 9px;
+}
+
+.serverDetails summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.serverForm {
+  display: grid;
+  gap: 8px;
+
+  margin-top: 10px;
+}
+
+.clientExample {
+  display: grid;
+  gap: 8px;
+}
+
+.configExample {
+  position: relative;
+}
+
+.configCopy {
+  position: absolute;
+  inset: 5px 5px auto auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ai-background);
+  color: inherit;
+  cursor: pointer;
+}
+
+.configCopy:hover:not(:disabled) {
+  background: var(--ai-surface);
+}
+
+.configCopy:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.configCode {
+  margin: 0;
+  border: 1px solid var(--ai-border);
+  border-radius: 5px;
+  padding: 8px 38px 8px 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: none;
+}

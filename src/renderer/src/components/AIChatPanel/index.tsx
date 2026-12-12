@@ -21,7 +21,7 @@ import FunctionInfo from '@renderer/views/FunctionInfo';
 import TableInfo from '@renderer/views/TableInfo';
 import AIChat from './components/AIChat';
 import { AIChatEmptyState } from './components/AIChatEmptyState';
-import { ModalAIProviders } from './components/ModalAIProviders';
+import { SettingsModal } from '@renderer/components/SettingsModal';
 import { ModalDeleteAIChat } from './components/ModalDeleteAIChat';
 import { useAIModelSelection } from './hooks/useAIModelSelection';
 import type {
@@ -555,10 +555,9 @@ export const AIChatPanel = React.memo(() => {
             onConfirm={confirmRemoveChat}
           />
 
-          <ModalAIProviders
-            show={showProvidersModal}
-            onClose={() => setShowProvidersModal(false)}
-          />
+          {showProvidersModal && (
+            <SettingsModal show initialMenu="ai" onClose={() => setShowProvidersModal(false)} />
+          )}
 
           <ResizableContainer
             minWidth={320}

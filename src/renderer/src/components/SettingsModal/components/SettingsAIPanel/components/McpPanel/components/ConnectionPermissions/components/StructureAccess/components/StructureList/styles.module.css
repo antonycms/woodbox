@@ -1,0 +1,15 @@
+.structureList {
+  position: relative;
+  min-width: 0;
+}
+
+.virtualRow {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.virtualRow:focus-visible {
+  outline: 1px solid var(--ai-accent);
+  outline-offset: -1px;
+  border-radius: 4px;
+}

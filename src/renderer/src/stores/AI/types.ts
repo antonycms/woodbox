@@ -12,6 +12,13 @@ export interface IAIStore {
   editAIChat: WoodboxApi['aiChats']['edit'];
   removeAIChat: WoodboxApi['aiChats']['remove'];
   appendAIChatMessages: WoodboxApi['aiChats']['appendMessages'];
+  getMcpSettings: WoodboxApi['mcp']['getSettings'];
+  getMcpStatus: WoodboxApi['mcp']['getStatus'];
+  onMcpStatusChanged: WoodboxApi['mcp']['onStatusChanged'];
+  startMcp: WoodboxApi['mcp']['start'];
+  stopMcp: WoodboxApi['mcp']['stop'];
+  getMcpAccess: WoodboxApi['mcp']['getAccess'];
+  updateMcpAccess: WoodboxApi['mcp']['updateAccess'];
   testAIProvider: WoodboxApi['aiProviders']['test'];
   readAIChatImage: WoodboxApi['aiChats']['readImage'];
   sendAIChatMessage: WoodboxApi['aiChats']['sendMessage'];

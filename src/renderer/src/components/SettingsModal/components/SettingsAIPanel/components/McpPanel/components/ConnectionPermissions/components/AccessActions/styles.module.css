@@ -1,0 +1,17 @@
+.accessActions {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.accessActions .accessAction {
+  height: 24px;
+  padding: 3px 6px;
+  border: 1px solid var(--ai-border);
+  cursor: pointer;
+}
+
+.accessActions .accessAction:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

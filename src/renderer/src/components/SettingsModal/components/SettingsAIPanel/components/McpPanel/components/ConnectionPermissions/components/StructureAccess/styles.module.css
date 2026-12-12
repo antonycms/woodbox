@@ -1,0 +1,83 @@
+.restrictions {
+  display: grid;
+  gap: 6px;
+  padding: 8px 0 8px 18px;
+}
+
+.restrictions .structureRow,
+.restrictions .schemaRow {
+  align-items: center;
+  flex-wrap: nowrap;
+  height: 32px;
+  gap: 8px;
+  padding-right: 6px;
+}
+
+.structureRow {
+  justify-content: space-between;
+}
+
+.restrictions .schemaRow {
+  gap: 4px;
+  font-weight: 600;
+}
+
+.structureRow button {
+  flex: none;
+}
+
+.restrictions .tableRow {
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.nestedTable {
+  padding-left: 26px;
+}
+
+.columnRow .columnCheckbox,
+.columnRow p {
+  margin-left: 44px;
+}
+
+.treeToggle,
+.treeToggleSpacer {
+  flex: 0 0 22px;
+}
+
+.treeToggle {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 24px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.treeToggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.treeToggle:hover:not(:disabled) {
+  background: var(--ai-surface);
+}
+
+.treeToggle:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.restrictions .accessHeading {
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rowActions {
+  margin-left: auto;
+}

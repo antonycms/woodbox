@@ -79,3 +79,44 @@
   text-decoration: underline;
   background: transparent;
 }
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  user-select: none;
+}
+
+.sectionHeading h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.sectionHeading p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.addProvider {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--ai-border);
+  border-radius: 5px;
+  padding: 5px 9px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.addProvider:hover {
+  background: var(--ai-surface);
+}

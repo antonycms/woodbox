@@ -56,12 +56,7 @@ const toProviderForm = (provider: IAIProvider): ProviderForm => ({
   hasApiKey: provider.hasApiKey,
 });
 
-interface IModalAIProvidersProps {
-  show?: boolean;
-  onClose?: () => void;
-}
-
-export const ModalAIProviders = React.memo(({ show, onClose }: IModalAIProvidersProps) => {
+export const ProvidersPanel = React.memo(() => {
   const t = useI18nStore((state) => state.t);
   const showToast = useToastStore((state) => state.showToast);
   const {
@@ -101,11 +96,6 @@ export const ModalAIProviders = React.memo(({ show, onClose }: IModalAIProviders
   const isCodexProvider = editingProvider?.type === 'codex-chatgpt';
   const apiKeyHelp = editingProvider?.hasApiKey ? t('aiProvider.apiKeyKeepHelp') : undefined;
   const editingProviderModels = editingProvider?.models?.length ? editingProvider.models : [''];
-
-  const close = React.useCallback(() => {
-    setEditingProvider(undefined);
-    onClose?.();
-  }, [onClose]);
 
   const openNewProvider = React.useCallback(() => {
     setEditingProvider(emptyProvider());
@@ -307,18 +297,18 @@ export const ModalAIProviders = React.memo(({ show, onClose }: IModalAIProviders
   }, [providerToRemove, removeAIProvider, showToast, t]);
 
   React.useEffect(() => {
-    if (show && editingProvider?.type === 'codex-chatgpt') {
+    if (editingProvider?.type === 'codex-chatgpt') {
       loadCodexAccount();
     }
-  }, [editingProvider?.type, loadCodexAccount, show]);
+  }, [editingProvider?.type, loadCodexAccount]);
 
   React.useEffect(() => {
-    if (!show || !isCodexProvider || !codexLogin || codexAccount?.authenticated) return;
+    if (!isCodexProvider || !codexLogin || codexAccount?.authenticated) return;
 
     const interval = setInterval(() => loadCodexAccount(true), 3000);
 
     return () => clearInterval(interval);
-  }, [codexAccount?.authenticated, codexLogin, isCodexProvider, loadCodexAccount, show]);
+  }, [codexAccount?.authenticated, codexLogin, isCodexProvider, loadCodexAccount]);
 
   return (
     <>
@@ -358,35 +348,21 @@ export const ModalAIProviders = React.memo(({ show, onClose }: IModalAIProviders
         </Row>
       </Modal>
 
-      <Modal
-        show={show}
-        closeOutside
-        width="440px"
-        maxHeight="500px"
-        title={t(isEditingProvider ? 'aiProvider.editTitle' : 'aiProvider.title')}
-        onClose={close}
-      >
+      <div>
+        <div className={styles.sectionHeading}>
+          <div>
+            <h3>{t(isEditingProvider ? 'aiProvider.editTitle' : 'aiProvider.title')}</h3>
+            {!isEditingProvider && <p>{t('settings.ai.providersHelp')}</p>}
+          </div>
+          {!isEditingProvider && (
+            <button type="button" className={styles.addProvider} onClick={openNewProvider}>
+              <AddIcon size={14} />
+              {t('aiProvider.addProvider')}
+            </button>
+          )}
+        </div>
         {!isEditingProvider && (
           <>
-            <Row>
-              <Text small color={colors.color} userSelect={false}>
-                {t('aiProvider.configuredProviders')}
-              </Text>
-
-              <Spacer />
-
-              <Button
-                smallIcon
-                text
-                title={t('aiProvider.addProvider')}
-                color={colors.color}
-                icon={() => <AddIcon size={14} />}
-                onClick={openNewProvider}
-              />
-            </Row>
-
-            <Divider size={8} />
-
             <div className={styles.providerList}>
               {!aiProviders.length && (
                 <Text small color={colors.color} userSelect={false}>
@@ -641,9 +617,9 @@ export const ModalAIProviders = React.memo(({ show, onClose }: IModalAIProviders
             </Row>
           </form>
         )}
-      </Modal>
+      </div>
     </>
   );
 });
 
-ModalAIProviders.displayName = 'ModalAIProviders';
+ProvidersPanel.displayName = 'ProvidersPanel';
