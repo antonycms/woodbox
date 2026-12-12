@@ -107,6 +107,7 @@ src/
 
 ### UI e estilo
 
+- Em formulários, use `Row` e as props de grid dos próprios controles (`xs`, `sm`, `md`, `lg`, `xl`). Não adicione `div`, `Column` ou CSS só para definir a largura de um controle que já aceita essas props. Exemplo: [Configurações gerais](src/renderer/src/components/SettingsModal/components/SettingsGeneralPanel/index.tsx).
 - Preserve a identidade atual: interface escura, focada, técnica, com destaque neon/suave para ações e estados.
 - Labels e textos decorativos devem desabilitar seleção: use `userSelect={false}` no componente `Text`; se não usar `Text`, aplique via CSS. SQL, dados, logs e detalhes de erros devem continuar copiáveis.
 - Antes de criar novas cores, consulte `src/renderer/src/styles/theme/default.ts`.
@@ -204,6 +205,8 @@ Sempre que possível, organize hooks dentro do componente nesta ordem:
 - Ao mudar payload de IPC, sincronize chamada, handler e tipo relacionado.
 
 ## Validação antes de finalizar
+
+- Em mudanças no renderer, identifique o componente ou fluxo equivalente mais próximo no Woodbox antes de editar. Antes de finalizar, revise no diff cada wrapper, estilo, componente e helper novo: reutilize o padrão existente quando ele resolver o caso. Se precisar desviar, explique o motivo no resumo da entrega. Typecheck e build não substituem essa revisão.
 
 - Mudança só no renderer:
 
