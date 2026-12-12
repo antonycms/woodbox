@@ -94,7 +94,6 @@
 
 .schemaHeader input,
 .tableButton input {
-  accent-color: var(--database-compare-accent-color);
   flex: none;
 }
 
