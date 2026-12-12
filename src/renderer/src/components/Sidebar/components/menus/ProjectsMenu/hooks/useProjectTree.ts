@@ -6,7 +6,7 @@ import { useWorkspaceStore } from '@renderer/stores/Workspace';
 import { selectConnectionPresentations, selectConnectionsGroupPerProject } from '@renderer/stores/Workspace/selectors';
 import { useI18nStore } from '@renderer/stores/I18n';
 import { formatSizeFromBytes } from '@renderer/utils/methods';
-import { matchesSearchText, normalizeSearch, prepareSearchText } from '@renderer/utils/searchText';
+import { prepareQualifiedSearch } from '@renderer/utils/searchText';
 
 export const useProjectTree = (
   filterText: string,
@@ -23,13 +23,10 @@ export const useProjectTree = (
     })),
   );
   const filterTextSerialized = filterText?.trim?.() ?? '';
-  const searchFilter = React.useMemo(() => {
-    const separatorIndex = filterTextSerialized.indexOf('.');
-    return {
-      schema: separatorIndex < 0 ? null : normalizeSearch(filterTextSerialized.slice(0, separatorIndex)),
-      name: prepareSearchText(filterTextSerialized.slice(separatorIndex + 1)),
-    };
-  }, [filterTextSerialized]);
+  const checkFilterText = React.useMemo(
+    () => prepareQualifiedSearch(filterTextSerialized, isWholeWordFilter),
+    [filterTextSerialized, isWholeWordFilter],
+  );
 
   const scriptsByConnectionId = React.useMemo(() => {
     const grouped = new Map<string, IScript[]>();
@@ -46,25 +43,6 @@ export const useProjectTree = (
   const loadingConnectionsIdSet = React.useMemo(() => {
     return new Set(loadingConnectionsId);
   }, [loadingConnectionsId]);
-
-  const checkFilterText = React.useCallback(
-    (text: string, text2?: string) => {
-      const filterWithSchema = filterTextSerialized.includes('.');
-
-      if (isWholeWordFilter) {
-        return filterWithSchema
-          ? `${text2}.${text}`.trim() === filterTextSerialized
-          : text === filterTextSerialized;
-      }
-
-      if (searchFilter.schema !== null && (!text2 || normalizeSearch(text2) !== searchFilter.schema)) {
-        return false;
-      }
-
-      return matchesSearchText(prepareSearchText(text), searchFilter.name);
-    },
-    [filterTextSerialized, isWholeWordFilter, searchFilter],
-  );
 
   const projectsSerialized = React.useMemo(() => {
     return connectionsGroupPerProject.map((project) => {

@@ -28,3 +28,27 @@ export function matchesSearchText(
     (!!filter.compact && candidate.compact.includes(filter.compact))
   );
 }
+
+export function prepareQualifiedSearch(value: string, exact: boolean) {
+  const query = value.trim();
+  const separator = query.indexOf('.');
+  const schema = separator < 0 ? null : query.slice(0, separator);
+  const name = query.slice(separator + 1);
+  const filter = prepareSearchText(name);
+  const normalizedSchema = schema === null ? null : normalizeSearch(schema);
+
+  return (
+    candidate: string,
+    candidateSchema?: string,
+    prepared = prepareSearchText(candidate),
+    preparedSchema = normalizeSearch(candidateSchema ?? ''),
+  ) => {
+    if (exact)
+      return schema === null
+        ? candidate === name
+        : `${candidateSchema}.${candidate}`.trim() === query;
+    if (normalizedSchema !== null && (!candidateSchema || preparedSchema !== normalizedSchema))
+      return false;
+    return matchesSearchText(prepared, filter);
+  };
+}
