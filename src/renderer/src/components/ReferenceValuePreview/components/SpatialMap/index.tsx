@@ -44,7 +44,7 @@ const bindLabel = (layer: L.Layer, label: string, pointLabelCounts: Map<string, 
 
 const SpatialMap = ({ items }: ISpatialMapProps) => {
   const {
-    tableInfo: { data: theme },
+    tableInfo: { data: theme, tab: { ascentColor } },
   } = useThemeStore((state) => state.activeTheme);
   const mapElementRef = React.useRef<HTMLDivElement>(null);
   const mapRef = React.useRef<L.Map>(null);
@@ -89,10 +89,10 @@ const SpatialMap = ({ items }: ISpatialMapProps) => {
               }),
             }),
           style: {
-            color: theme.bar.color,
+            color: ascentColor,
             fillColor: theme.bar.color,
             fillOpacity: 0.24,
-            weight: 2,
+            weight: 3,
           },
           onEachFeature: (feature, layer) =>
             bindLabel(layer, getFeatureLabel(feature.properties, label), pointLabelCounts),
@@ -112,7 +112,7 @@ const SpatialMap = ({ items }: ISpatialMapProps) => {
       window.cancelAnimationFrame(frame);
       layers.remove();
     };
-  }, [items, theme.bar.color]);
+  }, [items, ascentColor, theme.bar.color]);
 
   return (
     <div
