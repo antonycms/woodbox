@@ -395,6 +395,7 @@ p.titleBlock {
   font-size: 12px;
   line-height: 1.3;
   text-overflow: ellipsis;
+  user-select: none;
 }
 
 .queryApprovalHeader strong span {
@@ -509,6 +510,7 @@ p.titleBlock {
   font-size: 11px;
   line-height: 1.25;
   background: none;
+  user-select: none;
 }
 
 .queryApprovalActions button:hover {
