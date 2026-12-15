@@ -1,0 +1,104 @@
+.activity {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0 8px 10px;
+  margin: 12px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color) 8%, transparent);
+  color: var(--mutedColor);
+  font-size: 12px;
+}
+
+.header,
+.activity summary,
+.row,
+.details > span,
+.approval {
+  user-select: none;
+}
+
+.activity summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  list-style: none;
+  cursor: pointer;
+}
+
+.activity summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosureIcon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 4px;
+}
+
+.activity details[open] > summary > .disclosureIcon {
+  transform: rotate(90deg);
+}
+
+.header span + span::before {
+  content: " · ";
+}
+
+.calls {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.row > span:first-child {
+  color: var(--color);
+}
+
+.running,
+.approval {
+  color: var(--queryPendingColor);
+}
+
+.completed {
+  color: var(--queryApprovedColor);
+}
+
+.failed {
+  color: var(--queryRejectedColor);
+}
+
+.approval {
+  margin-top: 6px;
+}
+
+.details {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 2px 12px;
+}
+
+.details pre {
+  max-height: 160px;
+  overflow: auto;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--borderColor);
+  border-radius: 6px;
+  background: var(--backgroundColor);
+  color: var(--color);
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

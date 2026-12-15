@@ -7,6 +7,7 @@ import type {
   IAIChatResponse,
 } from '@shared/types/ai';
 import { asSchema, type Tool, type ToolSet } from 'ai';
+import type { createAIChatActivity } from '../ai/activity';
 import {
   AI_QUERY_EXECUTION_TOOL_NAME,
   getAIAppActionsFromToolOutput,
@@ -63,6 +64,7 @@ type CodexChatGPTRequest = IAIChatRequest & {
   instructions: string;
   signal?: AbortSignal;
   tools?: ToolSet;
+  activity?: ReturnType<typeof createAIChatActivity>;
 };
 type CodexExecutableTool = Tool & {
   execute?: (
@@ -191,15 +193,24 @@ const toCodexTools = async (tools?: ToolSet): Promise<CodexToolDefinition[] | un
 const executeCodexTool = async (
   tools: ToolSet | undefined,
   toolCall: CodexToolCall,
+  activity?: CodexChatGPTRequest['activity'],
 ): Promise<unknown> => {
   const tool = tools?.[toolCall.name] as CodexExecutableTool | undefined;
+  const finish = (output: unknown, failed = false) => {
+    activity?.finish(toolCall.call_id, output, failed);
+    return output;
+  };
 
   if (!tool?.execute) {
-    return { error: `Ferramenta não disponível: ${toolCall.name}` };
+    activity?.start(toolCall.call_id, toolCall.name, undefined);
+    const error = `Ferramenta não disponível: ${toolCall.name}`;
+    finish(error, true);
+    return { error };
   }
 
   try {
     const input = parseToolInput(toolCall.arguments);
+    activity?.start(toolCall.call_id, toolCall.name, input);
     const result = tool.execute(input, {
       toolCallId: toolCall.call_id,
       messages: [],
@@ -212,12 +223,15 @@ const executeCodexTool = async (
         output = item;
       }
 
-      return output;
+      return finish(output);
     }
 
-    return await result;
+    return finish(await result);
   } catch (error) {
-    return { error: getErrorMessage(error) };
+    activity?.start(toolCall.call_id, toolCall.name, undefined);
+    const message = getErrorMessage(error);
+    finish(message, true);
+    return { error: message };
   }
 };
 
@@ -468,7 +482,7 @@ export const sendCodexChatGPTMessage = async (
     }
 
     for (const toolCall of result.toolCalls) {
-      const output = await executeCodexTool(request.tools, toolCall);
+      const output = await executeCodexTool(request.tools, toolCall, request.activity);
 
       if (
         toolCall.name === AI_QUERY_EXECUTION_TOOL_NAME &&
@@ -484,12 +498,6 @@ export const sendCodexChatGPTMessage = async (
       }
 
       appActions.push(...getAIAppActionsFromToolOutput(output));
-
-      console.log({
-        toolName: toolCall.name,
-        input: toolCall.arguments,
-        output: stringifyToolOutput(output),
-      });
 
       input.push(
         {

@@ -74,6 +74,7 @@ export interface WoodboxApi {
     readImage: (image: Omit<AI.IAIChatImage, 'data'>) => Promise<string>;
     sendMessage: (data: AI.IAIChatRequest) => Promise<AI.IAIChatResponse>;
     cancelMessage: (requestId: string) => Promise<boolean>;
+    onActivity: (listener: (event: AI.IAIChatActivityEvent) => void) => Unsubscribe;
   };
   codex: {
     getAccount: () => Promise<AI.ICodexChatGPTAccount>;

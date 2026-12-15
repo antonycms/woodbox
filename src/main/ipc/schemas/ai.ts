@@ -22,6 +22,9 @@ const messageInput = z.object({
 const message = messageInput.extend({
   image: chatImage.optional(),
   id: z.string(), created_at: z.string(),
+  toolActivity: z.array(z.object({
+    id: z.string(), toolName: z.string(), status: z.enum(['running', 'completed', 'failed']),
+  })).optional(),
   queryApprovals: z.array(z.object({
     id: z.string(), connectionId: z.string(), connectionName: z.string(), dialect,
     database: z.string(), sql: z.string(), limit: z.number(),

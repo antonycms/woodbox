@@ -99,6 +99,7 @@ export interface IpcRequests {
 
 export interface IpcEvents {
   '@event:mcp_status_changed': boolean;
+  '@event:ai_chat_activity': Parameters<Parameters<WoodboxApi['aiChats']['onActivity']>[0]>[0];
   '@event:import_progress': Parameters<Parameters<WoodboxApi['database']['onImportProgress']>[0]>[0];
   '@event:export_progress': Parameters<Parameters<WoodboxApi['database']['onExportProgress']>[0]>[0];
   '@event:update_ignored': string;

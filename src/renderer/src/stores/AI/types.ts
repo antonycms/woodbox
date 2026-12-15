@@ -1,5 +1,5 @@
 import type { WoodboxApi } from '@shared/types/api';
-import type { IAIProviderPublic, IAIChat } from '@shared/types/ai';
+import type { IAIProviderPublic, IAIChat, IAIChatRequest, IAIChatResponse, IAIToolActivity } from '@shared/types/ai';
 
 export interface IAIStore {
   initialize(): Promise<void>;
@@ -21,7 +21,7 @@ export interface IAIStore {
   updateMcpAccess: WoodboxApi['mcp']['updateAccess'];
   testAIProvider: WoodboxApi['aiProviders']['test'];
   readAIChatImage: WoodboxApi['aiChats']['readImage'];
-  sendAIChatMessage: WoodboxApi['aiChats']['sendMessage'];
+  sendAIChatMessage: (data: IAIChatRequest, onActivity?: (activity: IAIToolActivity) => void) => Promise<IAIChatResponse>;
   cancelAIChatMessage: WoodboxApi['aiChats']['cancelMessage'];
   getCodexChatGPTAccount: WoodboxApi['codex']['getAccount'];
   startCodexChatGPTLogin: WoodboxApi['codex']['startLogin'];

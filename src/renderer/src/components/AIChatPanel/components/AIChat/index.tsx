@@ -15,6 +15,8 @@ import { useThemeStore } from '@renderer/stores/Theme';
 import { useToastStore } from '@renderer/stores/Toast';
 import { BackIcon, OptionsIcon } from '@renderer/styles/icons';
 import { MessageContent } from './components/MessageContent';
+import { ChatActivity } from './components/ChatActivity';
+import { useChatActivity } from './hooks/useChatActivity';
 import type { IQueryApprovalApproveOptions } from './components/QueryApprovalCards';
 import { QueryResultTable } from './components/QueryResultTable';
 import type { IAIChatProps } from './dtos';
@@ -104,6 +106,7 @@ const AIChat = ({
     text: string;
   } | undefined>(undefined);
   const activeRequestIdRef = React.useRef<string | undefined>(undefined);
+  const { detailsByMessage, recordActivity, discardActivity } = useChatActivity(id_chat);
   const chat = React.useMemo(() => aiChats.find((item) => item.id === id_chat), [aiChats, id_chat]);
 
   const title = chat ? chat.title : t('aiChat.unknownTitle');
@@ -129,43 +132,13 @@ const AIChat = ({
     !!modelSelection.selectedProviderId &&
     !!modelSelection.selectedModel;
 
-  const formatWorkDuration = React.useCallback(
-    (startedAt?: string, finishedAt?: string) => {
-      const startedAtTime = startedAt ? new Date(startedAt).getTime() : Date.now();
-      const finishedAtTime = finishedAt ? new Date(finishedAt).getTime() : Date.now();
-      const totalSeconds = Math.max(1, Math.round((finishedAtTime - startedAtTime) / 1000));
-
-      if (totalSeconds < 60) {
-        return t('aiChat.duration.seconds', { count: totalSeconds });
-      }
-
-      const minutes = Math.floor(totalSeconds / 60);
-      const seconds = totalSeconds % 60;
-
-      if (minutes < 60) {
-        return t('aiChat.duration.minutes', { minutes, seconds });
-      }
-
-      const hours = Math.floor(minutes / 60);
-
-      return t('aiChat.duration.hours', { hours, minutes: minutes % 60 });
-    },
-    [t],
-  );
-
-  const getWorkDuration = React.useCallback(
-    (message: IAIChatMessage, index: number) => {
-      const previousUserMessage = messages
-        .slice(0, index)
-        .reverse()
-        .find((item) => item.role === 'user');
-
-      if (!previousUserMessage) return undefined;
-
-      return formatWorkDuration(previousUserMessage.created_at, message.created_at);
-    },
-    [formatWorkDuration, messages],
-  );
+  const workStartTimes = React.useMemo(() => {
+    let lastUserMessageAt: string | undefined;
+    return messages.map((message) => {
+      if (message.role === 'user') lastUserMessageAt = message.created_at;
+      return lastUserMessageAt;
+    });
+  }, [messages]);
 
   const selectedConnectionIds = React.useMemo(
     () => (selectedConnectionId ? [selectedConnectionId] : []),
@@ -304,6 +277,8 @@ const AIChat = ({
             content: message.content,
             image: modelSelection.supportsImages ? message.image : undefined,
           })),
+        }, (activity) => {
+          if (activeRequestIdRef.current === requestId) recordActivity(assistantMessageId, activity);
         });
 
         if (activeRequestIdRef.current !== requestId) return;
@@ -337,6 +312,7 @@ const AIChat = ({
               content: assistantContent,
               created_at: completedAt,
               queryApprovals,
+              toolActivity: response.toolActivity,
             },
           ],
         });
@@ -350,6 +326,7 @@ const AIChat = ({
       } catch (error) {
         if (activeRequestIdRef.current !== requestId) return;
 
+        discardActivity(assistantMessageId);
         restoreImageDraft();
         setLocalMessages((prevState) =>
           prevState.filter((message) => message.id !== assistantMessage.id && (!image || message.id !== userMessage.id)),
@@ -377,6 +354,7 @@ const AIChat = ({
       applyAIAppActions,
       chat?.messages,
       connections,
+      discardActivity,
       editAIChat,
       id_chat,
       language,
@@ -386,6 +364,7 @@ const AIChat = ({
       modelSelection.selectedProviderId,
       modelSelection.supportsImages,
       onClearDraftContexts,
+      recordActivity,
       restoreImageDraft,
       sendAIChatMessage,
       selectedConnectionIds,
@@ -417,6 +396,7 @@ const AIChat = ({
     const assistantMessageId = activeAssistantMessageIdRef.current;
     if (!assistantMessageId) return;
 
+    discardActivity(assistantMessageId);
     const imageMessageId = sentImageDraftRef.current?.messageId;
     restoreImageDraft();
     setLocalMessages((prevState) =>
@@ -424,7 +404,7 @@ const AIChat = ({
     );
     activeAssistantMessageIdRef.current = undefined;
     sentImageDraftRef.current = undefined;
-  }, [cancelAIChatMessage, restoreImageDraft]);
+  }, [cancelAIChatMessage, discardActivity, restoreImageDraft]);
 
   const updateQueryApproval = React.useCallback(
     async (approval: IAIQueryApproval, patch: Partial<IAIQueryApproval>) => {
@@ -524,6 +504,7 @@ const AIChat = ({
         };
 
         const response = await sendAIChatMessage({
+          requestId: generateHash(),
           providerId: modelSelection.selectedProviderId,
           model: modelSelection.selectedModel,
           language,
@@ -536,7 +517,7 @@ const AIChat = ({
             })),
             queryResultMessage,
           ],
-        });
+        }, (activity) => recordActivity(assistantMessage.id, activity));
 
         const themeResults = await applyAIAppActions(response.appActions);
 
@@ -562,6 +543,7 @@ const AIChat = ({
               ].filter(Boolean).join('\n\n') || t('aiChat.queryApprovalRequiredMessage'),
               queryApprovals,
               queryResult,
+              toolActivity: response.toolActivity,
             },
           ],
         });
@@ -572,6 +554,7 @@ const AIChat = ({
           ),
         );
       } catch (error) {
+        discardActivity(assistantMessage.id);
         setLocalMessages((prevState) =>
           prevState.filter((message) => message.id !== assistantMessage.id),
         );
@@ -588,8 +571,10 @@ const AIChat = ({
       appendAIChatMessages,
       applyAIAppActions,
       connections,
+      discardActivity,
       id_chat,
       language,
+      recordActivity,
       runSql,
       modelSelection.selectedModel,
       modelSelection.selectedProviderId,
@@ -768,21 +753,20 @@ const AIChat = ({
                     !message.queryApprovals?.length &&
                     !message.queryResult;
 
-                  const workDuration =
-                    message.role === 'assistant' && !isAssistantLoadingMessage
-                      ? getWorkDuration(message, index)
-                      : undefined;
-
                   return (
                     <React.Fragment key={message.id}>
-                      {!!workDuration && (
-                        <div className={styles.workDivider}>
-                          <span>{t('aiChat.workedFor', { duration: workDuration })}</span>
-                          <div className={styles.workDividerBar} />
-                        </div>
+                      {message.role === 'assistant' && (
+                        <ChatActivity
+                          startedAt={workStartTimes[index]}
+                          finishedAt={message.created_at}
+                          running={isAssistantLoadingMessage}
+                          awaitingApproval={!!message.queryApprovals?.some((approval) => !approval.status || approval.status === 'pending')}
+                          summary={message.toolActivity}
+                          details={detailsByMessage.get(message.id)}
+                        />
                       )}
 
-                      <div className={styles.messageItem}>
+                      {!isAssistantLoadingMessage && <div className={styles.messageItem}>
                         <article
                           className={[
                             styles.message,
@@ -808,7 +792,7 @@ const AIChat = ({
 
                           <QueryResultTable result={message.queryResult} />
                         </article>
-                      </div>
+                      </div>}
                     </React.Fragment>
                   );
                 })}

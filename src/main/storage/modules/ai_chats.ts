@@ -32,6 +32,7 @@ const normalizeMessage = (message: IAIChatMessage): IAIChatMessage => ({
   created_at: message.created_at || new Date().toISOString(),
   queryApprovals: message.queryApprovals,
   queryResult: message.queryResult,
+  toolActivity: message.toolActivity?.map(({ id, toolName, status }) => ({ id, toolName, status })),
 });
 
 const normalizeChat = (data: IAIChatInput): IAIChat => {

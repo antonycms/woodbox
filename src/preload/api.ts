@@ -59,6 +59,7 @@ export const api: WoodboxApi = {
     readImage: request('@get:ai_chat_image'),
     sendMessage: request('@post:ai_chat_message'),
     cancelMessage: request('@post:cancel_ai_chat_message'),
+    onActivity: subscribe('@event:ai_chat_activity'),
   },
   codex: {
     getAccount: request('@get:codex_chatgpt_account'),

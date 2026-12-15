@@ -62,11 +62,28 @@ export interface IAIQueryResult {
   columns?: string[];
 }
 
+export interface IAIToolActivitySummary {
+  id: string;
+  toolName: string;
+  status: 'running' | 'completed' | 'failed';
+}
+
+export interface IAIToolActivity extends IAIToolActivitySummary {
+  input?: string;
+  output?: string;
+}
+
+export interface IAIChatActivityEvent {
+  requestId: string;
+  activity: IAIToolActivity;
+}
+
 export interface IAIChatMessage extends IAIChatMessageInput {
   id: string;
   created_at: string;
   queryApprovals?: IAIQueryApproval[];
   queryResult?: IAIQueryResult;
+  toolActivity?: IAIToolActivitySummary[];
 }
 
 export interface IAIChat {
@@ -130,6 +147,7 @@ export type IAIAppAction =
 
 export interface IAIChatResponse {
   content: string;
+  toolActivity?: IAIToolActivitySummary[];
   queryApprovals?: IAIQueryApproval[];
   appActions?: IAIAppAction[];
 }

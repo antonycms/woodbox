@@ -4,12 +4,14 @@ import type {
   IAIQueryApproval,
   IAIChatRequest,
   IAIChatResponse,
+  IAIChatActivityEvent,
 } from '@shared/types/ai';
 import { generateText } from 'ai';
 import { getCodexChatGPTAccount } from '../codex/account';
 import { getInternalAIProvider } from '../storage/store';
 import { sendCodexChatGPTMessage } from '../codex/chat';
 import { resolveAIModel } from './providers';
+import { createAIChatActivity } from './activity';
 import {
   AI_TOOL_STOP_CONDITION,
   AI_QUERY_EXECUTION_TOOL_NAME,
@@ -92,7 +94,7 @@ export const sendAIChatMessage = async ({
   mentionedConnectionIds,
   activeThemeColors,
   messages,
-}: IAIChatRequest): Promise<IAIChatResponse> => {
+}: IAIChatRequest, onActivity?: (event: IAIChatActivityEvent) => void): Promise<IAIChatResponse> => {
   const provider = getInternalAIProvider(providerId);
 
   if (!provider) {
@@ -134,6 +136,7 @@ export const sendAIChatMessage = async ({
   ].join('\n\n');
 
   const abortController = requestId ? new AbortController() : undefined;
+  const activity = createAIChatActivity(requestId, onActivity, abortController?.signal);
 
   if (requestId && abortController) {
     aiChatAbortControllers.set(requestId, abortController);
@@ -141,7 +144,7 @@ export const sendAIChatMessage = async ({
 
   try {
     if (provider.type === 'codex-chatgpt') {
-      return await sendCodexChatGPTMessage(provider, {
+      const response = await sendCodexChatGPTMessage(provider, {
         requestId,
         providerId,
         model: selectedModel,
@@ -150,7 +153,9 @@ export const sendAIChatMessage = async ({
         instructions,
         tools,
         signal: abortController?.signal,
+        activity,
       });
+      return { ...response, toolActivity: activity.summaries() };
     }
 
     const model = resolveAIModel(provider, selectedModel);
@@ -163,10 +168,14 @@ export const sendAIChatMessage = async ({
       maxRetries: 1,
       abortSignal: abortController?.signal,
 
-      onStepFinish: ({ toolResults }) => {
-        for (let i = 0; i < toolResults?.length || 0; i++) {
-          const { toolName, input, output } = toolResults[i];
-          console.log({ toolName, input, output: JSON.stringify(output) });
+      onToolExecutionStart: ({ toolCall }) => {
+        activity.start(toolCall.toolCallId, toolCall.toolName, toolCall.input);
+      },
+      onToolExecutionEnd: ({ toolCall, toolOutput }) => {
+        if (toolOutput.type === 'tool-error') {
+          activity.finish(toolCall.toolCallId, toolOutput.error, true);
+        } else {
+          activity.finish(toolCall.toolCallId, toolOutput.output);
         }
       },
 
@@ -180,6 +189,7 @@ export const sendAIChatMessage = async ({
 
     return {
       content: response.text,
+      toolActivity: activity.summaries(),
       queryApprovals: extractQueryApprovalsFromToolResults(response.toolResults),
       appActions: extractAppActionsFromToolResults(response.toolResults),
     };

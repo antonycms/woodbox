@@ -66,10 +66,21 @@ export const useAIStore = create<IAIStore>()((set, get) => ({
   updateMcpAccess: (change) => window.api.mcp.updateAccess(change),
   testAIProvider: (...args) => window.api.aiProviders.test(...args),
   readAIChatImage: (...args) => window.api.aiChats.readImage(...args),
-  sendAIChatMessage: (data) => window.api.aiChats.sendMessage({
-    ...data,
-    activeThemeColors: snapshotThemeColors(useThemeStore.getState().activeTheme),
-  }),
+  sendAIChatMessage: async (data, onActivity) => {
+    const unsubscribe = data.requestId && onActivity
+      ? window.api.aiChats.onActivity((event) => {
+          if (event.requestId === data.requestId) onActivity(event.activity);
+        })
+      : undefined;
+    try {
+      return await window.api.aiChats.sendMessage({
+        ...data,
+        activeThemeColors: snapshotThemeColors(useThemeStore.getState().activeTheme),
+      });
+    } finally {
+      unsubscribe?.();
+    }
+  },
   cancelAIChatMessage: (...args) => window.api.aiChats.cancelMessage(...args),
   getCodexChatGPTAccount: (...args) => window.api.codex.getAccount(...args),
   startCodexChatGPTLogin: (...args) => window.api.codex.startLogin(...args),
