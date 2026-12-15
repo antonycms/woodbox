@@ -2,8 +2,9 @@ import React from 'react';
 import { useI18nStore } from '@renderer/stores/I18n';
 import type { IAIQueryApproval } from '@shared/types/ai';
 import { CopyIcon } from '@renderer/styles/icons';
-import { isReadOnlySelectQuery } from '../../utils/queryApprovals';
+import { formatQueryApprovalSql, isReadOnlySelectQuery } from '../../utils/queryApprovals';
 import styles from '../../styles.module.css';
+import { SqlPreview } from './SqlPreview';
 
 export interface IQueryApprovalApproveOptions {
   allowUnsafe?: boolean;
@@ -28,11 +29,16 @@ export const QueryApprovalCard = React.memo(
   ({ approval, onApprove, onCopy, onReject }: IQueryApprovalCardProps) => {
     const t = useI18nStore((state) => state.t);
     const [editing, setEditing] = React.useState(false);
-    const [editedSql, setEditedSql] = React.useState(approval.sql);
+    const [editedSql, setEditedSql] = React.useState('');
     const [unsafeConfirming, setUnsafeConfirming] = React.useState(false);
+    const mirrorRef = React.useRef<HTMLPreElement>(null);
+    const formattedSql = React.useMemo(
+      () => formatQueryApprovalSql(approval.sql, approval.dialect),
+      [approval.sql, approval.dialect],
+    );
     const status = approval.status || 'pending';
     const isPending = status === 'pending';
-    const executableSql = editing ? editedSql.trim() : approval.sql;
+    const executableSql = editing ? editedSql.trim() : formattedSql;
     const isUnsafe = !isReadOnlySelectQuery(executableSql);
     const canApprove = !!executableSql;
 
@@ -48,13 +54,13 @@ export const QueryApprovalCard = React.memo(
     };
 
     const handleEditClick = () => {
-      setEditedSql(approval.sql);
+      setEditedSql(formattedSql);
       setUnsafeConfirming(false);
       setEditing(true);
     };
 
     const handleCancelEdit = () => {
-      setEditedSql(approval.sql);
+      setEditedSql(formattedSql);
       setUnsafeConfirming(false);
       setEditing(false);
     };
@@ -81,21 +87,27 @@ export const QueryApprovalCard = React.memo(
           {[approval.connectionName, approval.database, approval.dialect].filter(Boolean).join(' · ')}
         </div>
 
-        {editing ? (
-          <textarea
-            className={styles.queryApprovalEditor}
-            value={editedSql}
-            spellCheck={false}
-            onChange={(event) => {
-              setEditedSql(event.target.value);
-              setUnsafeConfirming(false);
-            }}
-          />
-        ) : (
-          <pre>
-            <code>{approval.sql}</code>
-          </pre>
-        )}
+        <div className={styles.queryApprovalSql}>
+          <SqlPreview sql={editing ? editedSql : formattedSql} mirrorRef={editing ? mirrorRef : undefined} />
+          {editing && (
+            <textarea
+              className={styles.queryApprovalEditor}
+              aria-label={t('aiChat.queryApprovalEdit')}
+              value={editedSql}
+              spellCheck={false}
+              onChange={(event) => {
+                setEditedSql(event.target.value);
+                setUnsafeConfirming(false);
+              }}
+              onScroll={({ currentTarget }) => {
+                if (mirrorRef.current) {
+                  mirrorRef.current.scrollTop = currentTarget.scrollTop;
+                  mirrorRef.current.scrollLeft = currentTarget.scrollLeft;
+                }
+              }}
+            />
+          )}
+        </div>
 
         {isPending && isUnsafe && (
           <div className={styles.queryApprovalWarning}>
@@ -112,7 +124,7 @@ export const QueryApprovalCard = React.memo(
                   className={styles.queryApprovalButtonIcon}
                   title={t('aiChat.queryApprovalCopy')}
                   aria-label={t('aiChat.queryApprovalCopy')}
-                  onClick={() => onCopy(approval)}
+                  onClick={() => onCopy({ ...approval, sql: formattedSql })}
                 >
                   <CopyIcon size={14} />
                 </button>

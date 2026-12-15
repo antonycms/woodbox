@@ -456,39 +456,57 @@ p.titleBlock {
   line-height: 1.35;
 }
 
-.queryApprovalCard pre {
+.queryApprovalSql {
+  position: relative;
+}
+
+.queryApprovalCard .queryApprovalPreview,
+.queryApprovalEditor {
+  display: block;
   width: 100%;
-  overflow: auto;
   min-width: 0;
   max-width: 100%;
+  min-height: calc(1lh + 16px);
   box-sizing: border-box;
   margin: 0;
   padding: 7px;
   border: 1px solid color-mix(in srgb, var(--borderColor) 72%, transparent);
   border-radius: 8px;
+  color: var(--color);
+  font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   background-color: color-mix(in srgb, var(--backgroundColor) 72%, black);
+}
+
+.queryApprovalCard .queryApprovalMirror {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
 }
 
 .queryApprovalEditor {
-  width: 100%;
-  min-height: 120px;
-  min-width: 0;
-  max-width: 100%;
-  padding: 7px;
-  box-sizing: border-box;
-  resize: vertical;
-  border: 1px solid color-mix(in srgb, var(--ascentColor) 45%, var(--borderColor));
-  border-radius: 8px;
+  position: relative;
+  field-sizing: content;
+  resize: none;
+  color: transparent;
+  caret-color: var(--color);
+  border-color: color-mix(in srgb, var(--ascentColor) 45%, var(--borderColor));
   outline: none;
-  color: var(--color);
-  font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-  background-color: color-mix(in srgb, var(--backgroundColor) 72%, black);
+  background-color: transparent;
 }
 
-.queryApprovalCard code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-  font-size: 11px;
-  white-space: pre;
+.queryApprovalEditor::selection {
+  color: transparent;
+  background-color: color-mix(in srgb, var(--ascentColor) 28%, transparent);
+}
+
+.queryApprovalCard .queryApprovalPreview code {
+  width: 100%;
+  font: inherit;
+  white-space: inherit;
 }
 
 .queryApprovalActions {
