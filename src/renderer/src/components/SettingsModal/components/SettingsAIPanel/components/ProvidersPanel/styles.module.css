@@ -117,6 +117,6 @@
   cursor: pointer;
 }
 
-.addProvider:hover {
-  background: var(--ai-surface);
+.addProvider:hover:not(:disabled) {
+  background-color: var(--button-hover-background-color);
 }

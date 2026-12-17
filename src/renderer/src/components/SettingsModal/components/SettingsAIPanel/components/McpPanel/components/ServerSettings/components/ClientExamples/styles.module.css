@@ -41,7 +41,7 @@
 }
 
 .configCopy:hover:not(:disabled) {
-  background: var(--ai-surface);
+  background-color: var(--button-hover-background-color);
 }
 
 .configCopy:disabled {
