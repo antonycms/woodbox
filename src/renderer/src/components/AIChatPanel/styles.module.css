@@ -30,12 +30,7 @@
 }
 
 .toggleButton:hover {
-  color: var(--ascentColor);
-  background-color: color-mix(
-    in srgb,
-    var(--ascentColor) 14%,
-    var(--backgroundColor)
-  );
+  background-color: var(--button-hover-background-color);
 }
 
 .toggleButton > * {

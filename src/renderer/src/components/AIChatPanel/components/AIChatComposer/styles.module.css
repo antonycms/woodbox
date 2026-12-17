@@ -257,8 +257,7 @@
 
 .connectionBadgeButton:hover:not(:disabled),
 .modelBadgeButton:hover:not(:disabled) {
-  color: var(--color);
-  background-color: color-mix(in srgb, var(--borderColor) 46%, transparent);
+  background-color: var(--button-hover-background-color);
 }
 
 .connectionBadgeButton {
@@ -532,8 +531,8 @@
   cursor: pointer;
 }
 
-.attachButton:hover:not([disabled]) {
-  color: var(--ascentColor);
+.attachButton:hover:not(:disabled) {
+  background-color: var(--button-hover-background-color);
 }
 
 .attachButton[disabled] {
