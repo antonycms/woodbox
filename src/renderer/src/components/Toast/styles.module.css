@@ -61,6 +61,7 @@
   right: 8px;
 
   border: 0;
+  border-radius: 4px;
   background-color: transparent;
   cursor: pointer;
   padding: 4px;
@@ -69,6 +70,7 @@
 }
 
 .closeBtn:hover {
+  background-color: var(--button-hover-background-color);
   opacity: 1;
 }
 
