@@ -26,7 +26,7 @@
   background-color: transparent;
 }
 
-.button.text:hover {
+.button.text:hover:not(:disabled) {
   background-color: var(--button-hover-background-color);
 }
 

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Column, IGridSystem } from '@renderer/components/Grid';
 import { SpinnerLoading } from '@renderer/components/Loaders';
-import { useThemeStore } from '@renderer/stores/Theme';
 import { classes } from '@renderer/styles/theme';
 import styles from './styles.module.css';
 
@@ -29,7 +28,6 @@ export const Button = React.memo((props: IButtonProps) => {
     type = 'button',
     ...gridProps
   } = props;
-  const { button: theme } = useThemeStore((state) => state.activeTheme);
 
   const classesButton = classes(
     styles.button,
@@ -46,9 +44,8 @@ export const Button = React.memo((props: IButtonProps) => {
       backgroundColor,
       width,
       justifyContent,
-      '--button-hover-background-color': theme.hoverBackgroundColor,
-    } as React.CSSProperties;
-  }, [theme.hoverBackgroundColor, color, backgroundColor, width, justifyContent]);
+    };
+  }, [color, backgroundColor, width, justifyContent]);
 
   return (
     <Column {...gridProps}>
