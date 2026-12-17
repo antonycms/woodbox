@@ -435,12 +435,12 @@ input.analysis_value {
 }
 
 .table_search_button:hover:not(:disabled),
-.table_search_replace_button:hover:not(:disabled),
-.table_search_toggle_active {
-  background-color: color-mix(in srgb, var(--colorHeader) 12%, transparent);
+.table_search_replace_button:hover:not(:disabled) {
+  background-color: var(--button-hover-background-color);
 }
 
 .table_search_toggle_active {
+  background-color: color-mix(in srgb, var(--colorHeader) 12%, transparent);
   color: var(--selectedBorderColor);
 }
 

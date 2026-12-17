@@ -26,12 +26,15 @@
   white-space: nowrap;
 }
 
-.trigger:hover:not(:disabled),
 .trigger[aria-expanded='true'],
-.trigger[data-customized='true'],
-.actions button:hover:not(:disabled) {
+.trigger[data-customized='true'] {
   border-color: var(--column-menu-border);
   background: var(--column-menu-field-background);
+}
+
+.trigger:hover:not(:disabled),
+.actions button:hover:not(:disabled) {
+  background-color: var(--button-hover-background-color);
 }
 
 .trigger span {

@@ -64,7 +64,11 @@
   padding: 0;
 }
 
-.historyButton:hover,
+.historyButton:hover:not(:disabled) {
+  background-color: var(--button-hover-background-color);
+  opacity: 1;
+}
+
 .historyButtonActive {
   background: var(--filter-input-hover-background-color);
   opacity: 1;
