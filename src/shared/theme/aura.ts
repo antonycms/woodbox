@@ -124,7 +124,7 @@ const defaultTheme: ITheme = {
     dangerButtonBackgroundColor: '#ff6767',
   },
   button: {
-    hoverBackgroundColor: '#242329',
+    hoverBackgroundColor: '#302d3a',
     activeColor: '#61ffca',
   },
   autocomplete: {

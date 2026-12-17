@@ -207,7 +207,7 @@
 }
 
 .tabCloseBtn:hover {
-  background-color: var(--tabHoverBackgroundColor);
+  background-color: var(--button-hover-background-color);
   border-radius: 4px;
 }
 
